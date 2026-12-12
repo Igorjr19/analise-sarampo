@@ -300,3 +300,37 @@ $link-color: #1f5f8b;
   line-height: 1.2;
   color: #52514e;
 }
+
+/* Slide de encerramento centralizado */
+.reveal .encerramento {
+  text-align: center;
+}
+
+.reveal .encerramento h2 {
+  font-size: 2.6em;
+  font-weight: 700;
+  color: #1f5f8b;
+  margin-bottom: 0.25em;
+}
+
+.reveal .encerramento .perguntas {
+  font-size: 1.45em;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 1.2em;
+}
+
+.reveal .encerramento .contatos {
+  max-width: 680px;
+  margin: 0 auto;
+  padding-top: 0.9em;
+  border-top: 1px solid #d9d8d2;
+  font-size: 0.72em;
+  line-height: 1.65;
+  color: #52514e;
+}
+
+.reveal .encerramento .repo {
+  margin-top: 0.9em;
+  font-size: 0.6em;
+}

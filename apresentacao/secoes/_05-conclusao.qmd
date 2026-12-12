@@ -1,14 +1,52 @@
 # Conclusão
 
-## Síntese
+## Síntese: perguntas norteadoras
 
-- [Respostas às perguntas de análise]
-- [O que as visualizações mostraram]
+- **A queda da cobertura antecedeu o retorno? Sim.**
+  - A D1 caiu de > 95% (até 2016) para **86,2% em 2017** (só **4 UFs** na meta), antes da reintrodução em fev/2018; em 2020–2022, **nenhuma UF** atingiu a meta.
+- **A baixa cobertura indica onde o surto foi mais intenso? Só parcialmente.**
+  - Coincidiu com forte impacto no Norte (AM e PA), mas **49% dos municípios com casos em 2019** tinham D1 ≥ 95%, e milhares abaixo da meta ficaram zerados.
+  - Cobertura baixa cria vulnerabilidade, mas **importação/fronteiras**, **densidade** e **conectividade urbana** definiram onde o surto explodiu (RR, SP, RJ).
 
-## Limitações e trabalhos futuros
+::: notes
+- Pergunta 1 (tempo): série nacional, linha do tempo com bolhas, mapa de calor UF × mês e cartograma hexagonal convergem — a perda de homogeneidade começa antes de 2018 (25 UFs na meta em 2014 → 14 em 2015–2016 → 4 em 2017; D2 recua de 92,9% em 2014 para 72,9% em 2017 e chega ao piso de 53,2% em 2021, com D1 em 74,9%). Ressalvar que parte do degrau de 2017 decorre da troca CPNI → TabNet.
+- Pergunta 2 (espaço): no mapa bivariado de 2019, 2.119 municípios com D1 < 95% tiveram 0 casos (2.820 em 2020), enquanto 317 de 647 municípios com casos (49,0%) tinham D1 ≥ 95%. Nas coordenadas paralelas, a correlação entre D1 pré-surto (2015–2017) e incidência estadual 2018–2020 é quase nula (0,06).
+:::
 
-- [Limitação]
-- [Trabalho futuro]
+## Síntese: insights das visualizações
+
+- **Difusão em ondas regionais** *(pequenos múltiplos, animação e linha do tempo)*: os ~40 mil casos (2018–2022) avançaram em sequência — Norte (2018), SP/PR (2019), PA/RJ (2020) e AP (2021–2022).
+- **Desigualdade estrutural** *(coordenadas paralelas)*: UFs de menor renda tiveram menor cobertura em 2020–2022 e maior **abandono D1 → D2** (> 35% em PA, AP, AM e PE vs. 15%–19% em SC, PR e SP).
+- **Bolsões silenciosos em 2025–2026** *(glifos, ícones e focos locais)*: 88 casos concentrados em SP, TO e MT — **55% não vacinados**, **45% não autóctones**, foco em **< 5 anos** (48%) e **15–39 anos** (34%), mesmo com D1 municipal > 100% (TO).
+- **Vacinação reativa em 2026** *(mapa + ranking de doses)*: 13 UFs caíram > 10% (jan–set 2026 × 2025), enquanto SP subiu **+212%** em resposta de bloqueio.
+
+::: notes
+- Cada técnica revelou padrões complementares: pequenos múltiplos + linha do tempo mostraram a sequência das ondas (RR mar/2018, AM jul/2018, SP ago/2019 com 19.015 casos no período, PA mar/2020, AP jan/2021); coordenadas paralelas evidenciaram a relação socioeconômica pós-surto (Spearman renda × abandono = -0,50; renda × cobertura 2020–2022 = +0,51).
+- Em 2025–2026 (SINAN até set/2026): 48 não vacinados, 31 vacinados e 9 ignorados; 19 hospitalizados (22%); 40 não autóctones do município; 21 em < 1 ano (ainda fora da idade da D1), 21 em 1–4 anos e 30 em 15–39 anos. Nos focos locais, Campos Lindos/TO (26 casos) apresentou D1 nominal > 100% em 2025–2026, mostrando que médias municipais altas podem esconder bolsões de suscetíveis.
+:::
+
+## Limitações: dados fragmentados
+
+- **Cobertura costurada em três fontes**: **CPNI** (até 2016), **TabNet** (2017–2022, após descontinuação do FTP em mai/2019) e **RNDS/nominal + SINASC** (desde 2023) criam quebras de série (2017 e 2022 → 2023).
+- **Sem histórico longitudinal antes de 2020**: doses anteriores não constam na base nominal; persiste divergência em investigação na D1 de 2024–2025 (7–10 p.p. abaixo do MS, enquanto D2 coincide).
+- **SINAN preliminar e defasado**: o FTP soma 47 casos em 2026 (até set/2026) contra 75 do MS até dez/2026 (ainda sem o surto ativo do AM), além de campos incompletos (ex.: migrantes sem UF de residência).
+- **Denominadores municipais e escopo descritivo**: cálculo por *local de aplicação* sobre o SINASC gera coberturas > 100% e ruído em municípios pequenos; a análise é exploratória (não causal).
+
+::: notes
+- A fragmentação das bases oficiais foi o principal obstáculo técnico da pipeline medalhão (35 GB brutos → 19 MB gold): três sistemas distintos para reconstruir a série de cobertura, sem chave única longitudinal anterior a 2020.
+- Detalhes em `data/referencia/investigacao_divergencias.md`: em 2017 o TabNet marca 86,2% vs. 90,9% no CPNI do FTP; em 2024–2025 a D1 nominal da gold fica em 85,3% e 86,0% contra 95,7% e 92,9% em notas do MS (D2 bate: 81,6% e 79,9% vs. 80,3% e 78,3%). No SINAN, a regra "UF de residência, senão notificação" corrigiu RR 2018 (90 migrantes), mas diferenças pontuais de reclassificação (ex.: PR 2020) permanecem.
+:::
+
+## Trabalhos futuros
+
+- **Reconciliar e atualizar as bases**: investigar a D1 nominal de 2024–2025, reexecutar o SINAN com o fechamento de 2026 (incluindo o AM) e incluir o país provável de infecção para separar importações externas.
+- **Modelar acúmulo de suscetíveis por coorte**: cruzar coberturas multianuais por coorte de nascimento com **mobilidade, fronteiras e densidade**, avaliando defasagens (*lags*) e risco de difusão.
+- **Analisar a escala intramunicipal**: explorar microdados da RNDS por estabelecimento, faixa etária e completude D1 → D2 para localizar **bolsões ocultos** em municípios com média ≥ 95%.
+- **Vigilância visual contínua**: acoplar a pipeline medalhão (Azure) a um painel periódico com alertas automáticos de queda mensal de doses, apoiando ações preventivas além do bloqueio reativo.
+
+::: notes
+- Os quatro encaminhamentos respondem diretamente às lacunas identificadas: (1) mitigar a fragmentação e atualizar 2026; (2) avançar da análise exploratória anual para modelagem espaço-temporal de suscetíveis e conectividade; (3) usar a granularidade nominal para detectar bolsões como os de 2025–2026; (4) operacionalizar o monitoramento contínuo sobre a arquitetura medalhão.
+:::
 
 ## Referências
 
@@ -69,12 +107,20 @@ Acesso em: 10 dez. 2026.
 SATO, A. P. S. et al. Vacinação do sarampo no Brasil: onde estivemos e para onde vamos?
 **Ciência & Saúde Coletiva**, v. 28, n. 2, p. 351-362, 2023. DOI: <https://doi.org/10.1590/1413-81232023282.19172022>.
 
-[Demais referências]
 :::
 
-## Obrigado! {.center}
+## Obrigado! {.center .encerramento}
 
+::: {.perguntas}
 Perguntas?
+:::
 
-[Contatos dos membros]  
-[Link do repositório]
+::: {.contatos}
+**Breno Ortiz Nalin** · (17) 98827-5705  
+**Lucas Gaspar Stumpf** · (11) 98499-7196  
+**Ígor José Rodrigues** · (18) 99141-7288
+:::
+
+::: {.repo}
+<https://github.com/Igorjr19/analise-sarampo>
+:::

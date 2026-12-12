@@ -13,7 +13,6 @@
 | Séries temporais | cobertura e casos no Brasil | tendência nacional |
 | Linha do tempo com bolhas | incidência na cobertura, duração do surto | início, pico e volume |
 | Coroplético bivariado | cobertura e incidência nos municípios | duas variáveis num mapa |
-| PCA (projeção) | trajetórias dos municípios | agrupar trajetórias |
 | Coordenadas paralelas | perfil das UFs | relacionar indicadores |
 | Glifos | casos de 2025-2026 nos municípios | atributos de cada caso |
 | Gráfico de ícones | casos por raça/cor e idade | quem adoeceu |
@@ -22,7 +21,7 @@
 :::
 
 ::: notes
-Categorias usadas nas notas dos resultados: projeção geométrica (PCA, coordenadas paralelas), iconográfica
+Categorias usadas nas notas dos resultados: projeção geométrica (coordenadas paralelas), iconográfica
 (glifos, gráfico de ícones) e multivariada (coroplético bivariado). Quase todos os gráficos são interativos:
 passar o mouse mostra os valores, e menus ou barras trocam o recorte (detalhe sob demanda).
 A variação das doses combina o mapa com um ranking em barras; os focos de 2025-2026 juntam casos por semana e
