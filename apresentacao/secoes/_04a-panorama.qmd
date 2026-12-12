@@ -7,7 +7,6 @@ sys.path.insert(0, "graficos")
 from tema import mostrar
 import historico
 import panorama
-import municipios
 ```
 
 ## Sarampo nos estados em oito anos entre 1997 e 2026 {.interativo}
@@ -65,24 +64,4 @@ Recriado a partir de notebooks/12-sarampo-e-vacinacao-no-brasil-2007-2026.ipynb,
 Ordem das UFs: a do código do IBGE (padrão oficial), que já agrupa por região: Norte (RO 11, AC 12, AM 13, RR 14, PA 15, AP 16, TO 17), Nordeste (MA 21 a BA 29), Sudeste (MG 31, ES 32, RJ 33, SP 35), Sul (PR 41, SC 42, RS 43) e Centro-Oeste (MS 50, MT 51, GO 52, DF 53).
 Cobertura acima de 100%: a cobertura do SI-PNI é doses aplicadas (por local de aplicação) dividido pela população-alvo, que para 1 ano é o número de nascidos vivos do ano anterior (SINASC). Passa de 100% quando a UF vacina crianças de outras UFs ou fora da idade-alvo, quando o denominador fica abaixo da população real (sub-registro ou migração) e quando há registro em duplicidade. CE e RO têm os maiores valores em 2015-2017 (110% e 107%).
 Atenção: a cobertura de 2024-2026 vem da base nominal, sob a suspeita sobre a 1ª dose (data/referencia/investigacao_divergencias.md).
-:::
-
-## Trajetórias de cobertura dos municípios {.interativo}
-
-::: {.como-ler}
-Pontos próximos = municípios com trajetória de cobertura parecida; à direita, cobertura mais alta; cor = incidência no surto.
-:::
-
-```{python}
-fig, cargas = municipios.pca_trajetorias()
-mostrar(fig)
-```
-
-::: {.fonte}
-Cada ponto é um município, posicionado pela análise de componentes principais (PCA) da sua cobertura D1 anual de 2007 a 2022; cor = incidência em 2018-2020. Fontes: SI-PNI (CPNI e TabNet), SINAN e IBGE/DATASUS.
-:::
-
-::: notes
-Novo (técnica de projeção geométrica). Cada município é um vetor de 16 anos de cobertura (cortada em 150%); o PCA projeta esses vetores em 2 dimensões. Componente 1: nível geral da cobertura (à direita, mais alta em todos os anos). Componente 2: contraste entre antes e depois de 2015 (valores altos = cobertura mais alta antes de 2015 do que depois). Período até 2022 para não misturar a base nominal. Cuidado: o componente 2 pode captar em parte a troca de fonte do CPNI para o TabNet em 2017, e os dois componentes explicam só cerca de um terço da variação.
-Cobertura municipal: doses aplicadas no município sobre os nascidos vivos do ano anterior; em municípios pequenos oscila muito (de 0% a bem mais de 100%) porque o denominador é pequeno e há vacinação de crianças de municípios vizinhos.
 :::
