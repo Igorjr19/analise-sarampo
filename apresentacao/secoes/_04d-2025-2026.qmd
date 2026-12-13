@@ -20,50 +20,23 @@ mostrar(vacinacao.variacao_doses())
 ```
 
 ::: {.fonte}
-Doses de vacinas contra o sarampo por mil habitantes, de janeiro a setembro de cada ano, comparadas com o ano
+Doses de vacinas com componente sarampo por mil habitantes, de janeiro a setembro de cada ano, comparadas com o ano
 anterior. Use o menu para escolher os anos. Fontes: SI-PNI (TabNet até 2019, nominal desde 2020) e IBGE/DATASUS.
 :::
 
 ::: notes
 Adaptado do mapa "2026 x 2025: onde a vacinação cresceu ou caiu" de Lucas Gaspar Stumpf, notebook 9 arquivado,
 seção 6: mapa e ranking lado a lado, agora para qualquer par de anos consecutivos e em doses por mil habitantes.
-Atenção: a comparação 2020 × 2019 cruza a troca de fonte das doses (TabNet → base nominal).
-:::
-
-## Casos de 2025 e 2026 nos municípios {.interativo}
-
-::: {.como-ler}
-Cada símbolo é um caso no seu município: a forma indica a idade e a cor, se a pessoa era vacinada.
-:::
-
-```{python}
-atualidade.mapa_casos()
-```
-
-::: {.fonte}
-Um glifo por caso, no município de residência: forma = idade, preenchimento = histórico vacinal, contorno escuro = hospitalizado, ponto central = não autóctone do município. Fonte: SINAN, notificações até set/2026.
-:::
-
-::: notes
-Substitui a seção 9 do notebook 12 (casos por idade). A barra recorta o período pelo mês de notificação. O hover não mostra data exata, idade exata, sexo nem raça/cor, para não identificar pessoas em municípios pequenos. Limite: o SINAN do FTP vai até set/2026 e tem 47 casos em 2026, contra 75 do Ministério da Saúde até 8/12; o surto do Amazonas (31 casos em surto ativo) ainda não aparece.
-:::
-
-## Casos de 2025 e 2026 por raça/cor e idade {.interativo}
-
-::: {.como-ler}
-Cada quadrado é um caso, por raça/cor (linhas) e faixa etária (colunas); a cor indica o histórico vacinal.
-:::
-
-```{python}
-mostrar(atualidade.icones_casos())
-```
-
-::: {.fonte}
-Um quadrado por caso; linhas = raça/cor, colunas = faixa etária (total entre parênteses); cor = histórico vacinal. Fonte: SINAN, notificações até set/2026.
-:::
-
-::: notes
-Novo (técnica iconográfica: gráfico de ícones). Raça/cor do SINAN: 1 branca, 2 preta, 3 amarela, 4 parda, 5 indígena, 9 ignorada.
+2026 × 2025: SP subiu 212%. Quase tudo veio de agosto de 2026, com 2,4 milhões de doses de tríplice viral no estado,
+contra cerca de 85 mil num mês comum. Foi o mês da campanha de multivacinação em que o Ministério da Saúde recomendou
+vacinar todas as pessoas de 6 meses a 59 anos em São Paulo, Guarulhos e São Bernardo do Campo (3/8 a 1/9), por causa
+de uma cadeia de transmissão ligada à importação do vírus. Só a capital aplicou 2,1 milhões de doses contra o sarampo
+na campanha (Brasil, 2026c; São Paulo, 2026).
+Do outro lado, 13 UFs tiveram queda de mais de 10%. Em parte é efeito da base: AC, MA e TO, por exemplo, tinham
+subido muito em 2025 (+172%, +70% e +56% sobre 2024).
+A comparação 2020 × 2019 cruza a troca de fonte das doses (TabNet → base nominal).
+Por que janeiro a setembro: a base de 2026 vai só até setembro; comparar sempre os mesmos nove meses evita que 2026
+pareça menor só por ter menos meses. Para manter a regra, todos os pares de anos usam o mesmo recorte.
 :::
 
 ## Focos de 2025 e 2026 e a cobertura local {.interativo}
@@ -77,10 +50,19 @@ mostrar(atualidade.focos_recentes())
 ```
 
 ::: {.fonte}
-UFs com 5 casos ou mais em 2025-2026 (o Amazonas entra com a atualização do SINAN). Cima: casos por semana de notificação (SINAN, até set/2026). Baixo: cobertura D1 da UF e dos municípios com casos (SI-PNI nominal + SINASC).
+UFs com 5 casos ou mais em 2025-2026. Em cima: casos por semana de notificação (SINAN, até set/2026). Embaixo:
+cobertura D1 da UF e dos municípios com casos, 2023-2026 (SI-PNI nominal + SINASC).
 :::
 
 ::: notes
-Será expandido com a reexecução do SINAN (arquivo de 2026 atualizado no FTP em 01/12/2026), para incluir o surto do Amazonas. Novo; substitui a seção 10 do notebook 12 (capital paulista). Os municípios com casos são somados (doses e população-alvo) antes de calcular a cobertura.
-Atenção: a cobertura de 2024-2026 vem da base nominal, sob a suspeita sobre a 1ª dose (data/referencia/investigacao_divergencias.md).
+Ligação com a pergunta 2: o maior foco de 2025 foi no TO, que naquele ano tinha a maior cobertura D1 entre as
+27 UFs (92,4%); SP ficou no meio (86,0%) e MT um pouco acima (87,8%). Os focos recentes não seguiram a cobertura
+da UF; seguiram a chegada do vírus (25 dos 26 casos de Campos Lindos não eram autóctones do município, e a cadeia de
+SP foi ligada à importação).
+Novo; substitui a seção 10 do notebook 12 (capital paulista). Os municípios com casos são somados (doses e
+população-alvo) antes de calcular a cobertura.
+Tocantins: os 26 casos de 2025 são todos de Campos Lindos, entre julho e setembro. 25 foram classificados como não
+autóctones do município e 20 tinham 5 anos ou mais, ou seja, fora da faixa que a cobertura de 1 ano mede. A cobertura
+municipal acima de 100% vem de um denominador de cerca de 160 crianças e não diz muito sobre essa população.
+São Paulo: 35 casos em 2026, 29 na capital, concentrados entre junho e setembro.
 :::

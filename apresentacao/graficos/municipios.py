@@ -49,6 +49,10 @@ def malha_municipios_json() -> str:
             if aneis:
                 polys.append(aneis)
         if not polys:
+            # município pequeno demais para 2 casas decimais (ex.: Taboão da Serra): usa 3 casas para não sumir do mapa
+            polys = [[a for a in (_simplificar(anel, casas=3) for anel in p) if a] for p in poligonos(f["geometry"])]
+            polys = [p for p in polys if p]
+        if not polys:
             continue
         geom = {"type": "MultiPolygon", "coordinates": polys}
         para_d3(geom)
@@ -57,37 +61,31 @@ def malha_municipios_json() -> str:
 
 
 # ---------------------------------------------------------------- mapa bivariado
-# Cobertura (linhas) × incidência no ano (colunas), 3 classes cada. Limites lastreados nos dados
-# (calculados em limites_bivariados): cobertura = meta de 95% e a mediana dos municípios-ano abaixo da meta;
-# incidência = zero e a mediana dos municípios-ano com casos. A cor mistura o laranja (cobertura abaixo
-# da meta) com o violeta (incidência).
+# Cobertura (linhas) × incidência no ano (colunas), 3 classes cada. Cortes fixos, os mesmos das outras escalas:
+# cobertura = meta de 95% e 80% (classes do mapa de calor); incidência = zero e 5 por 100 mil (classes do mapa de
+# incidência). A cor mistura o laranja (cobertura abaixo da meta) com o violeta (incidência). Sem casos, os tons são
+# claros, para que os municípios com casos chamem a atenção.
+CORTE_COB, CORTE_INC = 80.0, 5.0
 BIVARIADA = [  # [classe de cobertura][classe de incidência]
-    ["#ecebe6", RAMPA_VIOLETA[1], RAMPA_VIOLETA[3]],
-    [RAMPA_LARANJA[0], "#c8a6c4", "#6e3f8c"],
-    [RAMPA_LARANJA[2], "#b2567a", "#3d1648"],
+    ["#f1f0eb", RAMPA_VIOLETA[1], RAMPA_VIOLETA[3]],
+    ["#f8e6da", "#c8a6c4", "#6e3f8c"],
+    ["#f2c9b0", "#b2567a", "#3d1648"],
 ]
 
 
-def limites_bivariados(m: pd.DataFrame) -> tuple[float, float]:
-    """(corte de cobertura abaixo da meta, corte de incidência), a partir dos municípios-ano do período."""
-    cob = m["cobertura_d1_percentual"]
-    corte_cob = float(cob[cob < META].median())
-    corte_inc = float(m.loc[m["casos_confirmados"] > 0, "incidencia_100mil"].median())
-    return round(corte_cob, 1), round(corte_inc, 1)
-
-
-def _classe_bivariada(cob, inc, corte_cob, corte_inc):
-    c = np.where(np.isnan(cob), np.nan, np.where(cob >= META, 0, np.where(cob >= corte_cob, 1, 2)))
-    i = np.where(inc >= corte_inc, 2, np.where(inc > 0, 1, 0))
+def _classe_bivariada(cob, inc):
+    c = np.where(np.isnan(cob), np.nan, np.where(cob >= META, 0, np.where(cob >= CORTE_COB, 1, 2)))
+    i = np.where(inc >= CORTE_INC, 2, np.where(inc > 0, 1, 0))
     return np.where(np.isnan(c), np.nan, c * 3 + i)
 
 
 def mapa_bivariado(ano_inicial=2019) -> go.Figure:
+    """Mapa bivariado dos municípios com barra de anos. A legenda 3 × 3 traz, em cada quadrado, quantos municípios
+    estão naquela combinação no ano mostrado (atualiza com a barra)."""
     m = dados_municipios()
     m = m[m["ano"].between(*ANOS)]
-    corte_cob, corte_inc = limites_bivariados(m)
-    cob_rot = ["≥ 95%", f"{br(corte_cob)}-95%", f"< {br(corte_cob)}%"]
-    inc_rot = ["0", f"> 0 a {br(corte_inc)}", f"≥ {br(corte_inc)}"]
+    cob_rot = ["≥ 95%", f"{br(CORTE_COB, 0)}-95%", f"< {br(CORTE_COB, 0)}%"]
+    inc_rot = ["0", f"> 0 a {br(CORTE_INC, 0)}", f"≥ {br(CORTE_INC, 0)}"]
     geo = json.loads(malha_municipios_json())
     ids = [f["id"] for f in geo["features"]]
     anos = list(range(ANOS[0], ANOS[1] + 1))
@@ -100,11 +98,18 @@ def mapa_bivariado(ano_inicial=2019) -> go.Figure:
         d = m[m["ano"] == a].set_index("codigo_municipio").reindex(ids)
         cob = d["cobertura_d1_percentual"].to_numpy(dtype=float)
         inc = d["incidencia_100mil"].fillna(0).to_numpy(dtype=float)
-        z = _classe_bivariada(cob, inc, corte_cob, corte_inc) + 0.5
+        k = _classe_bivariada(cob, inc)
         cd = np.c_[np.round(cob, 1), d["casos_confirmados"].fillna(0).astype(int), np.round(inc, 1)]
-        return z, cd
+        contagem = [int(np.sum(k == j)) for j in range(9)]
+        return k + 0.5, cd, contagem
 
-    z0, c0 = estado(ano_inicial)
+    # legenda 3 × 3 desenhada como um heatmap no próprio eixo: quadrados, contagens e rótulos ficam sempre alinhados
+    def legenda(contagem):
+        zl = [[c * 3 + i + 0.5 for i in range(3)] for c in range(3)]
+        tl = [[br(contagem[c * 3 + i], 0) for i in range(3)] for c in range(3)]
+        return zl, tl
+
+    z0, c0, n0 = estado(ano_inicial)
     fig = go.Figure(go.Choropleth(
         geojson=geo, locations=ids, z=z0, zmin=0, zmax=9, colorscale=escala_discreta(cores9), showscale=False,
         text=nomes, customdata=c0, marker_line_width=0,
@@ -113,33 +118,31 @@ def mapa_bivariado(ano_inicial=2019) -> go.Figure:
     # contorno das UFs por cima
     fig.add_choropleth(geojson=malha_uf(), locations=[f["id"] for f in malha_uf()["features"]], z=[0] * 27,
                        colorscale=[[0, "rgba(0,0,0,0)"], [1, "rgba(0,0,0,0)"]], showscale=False,
-                       marker_line_color="white", marker_line_width=0.8, hoverinfo="skip")
-    fig.update_geos(fitbounds="locations", visible=False)
+                       marker_line_color="#9a9893", marker_line_width=0.8, hoverinfo="skip")
+    zl0, tl0 = legenda(n0)
+    fig.add_heatmap(z=zl0, x=inc_rot, y=cob_rot, text=tl0, texttemplate="%{text}", zmin=0, zmax=9,
+                    colorscale=escala_discreta(cores9), showscale=False, xgap=2, ygap=2, hoverinfo="skip",
+                    textfont=dict(size=14), xaxis="x", yaxis="y")
+    fig.update_geos(fitbounds="locations", visible=False, domain=dict(x=[0, 0.7], y=[0.05, 1]))
+    fig.update_layout(
+        xaxis=dict(domain=[0.72, 0.92], anchor="y", side="bottom", showline=False, ticks="", tickfont=dict(size=13),
+                   title=dict(text="incidência no ano<br>(casos por 100 mil)", font=dict(size=13, color=TEXTO_2))),
+        yaxis=dict(domain=[0.3, 0.72], anchor="x", side="right", autorange="reversed", showline=False, ticks="",
+                   tickfont=dict(size=13), showgrid=False,
+                   title=dict(text="cobertura D1", font=dict(size=13, color=TEXTO_2))))
+    titulo = [dict(x=0.82, y=0.74, xref="paper", yref="paper", showarrow=False, yanchor="bottom",
+                   text="número de municípios", font=dict(size=12, color=TEXTO_2))]
+
     passos = []
     for a in anos:
-        z, cd = estado(a)
-        passos.append(dict(label=str(a), method="restyle", args=[{"z": [z], "customdata": [cd]}, [0]]))
-    layout(fig, altura=560, margin=dict(l=0, r=0, t=10, b=60),
+        z, cd, n = estado(a)
+        zl, tl = legenda(n)
+        passos.append(dict(label=str(a), method="update",
+                           args=[{"z": [z, zl], "customdata": [cd, None], "text": [nomes, tl]}, {}, [0, 2]]))
+    layout(fig, altura=560, margin=dict(l=0, r=0, t=10, b=85), annotations=titulo,
            sliders=[dict(active=anos.index(ano_inicial), steps=passos, x=0.05, len=0.9, y=0, pad=dict(t=5),
-                         currentvalue=dict(prefix="ano: ", font=dict(size=14, color=TEXTO)),
-                         font=dict(size=10, color=TEXTO_2))])
-    # legenda 3 × 3
-    x0, y0, lado = 0.76, 0.4, 0.05
-    for c in range(3):
-        for i in range(3):
-            fig.add_shape(type="rect", xref="paper", yref="paper", x0=x0 + i * lado, x1=x0 + (i + 1) * lado,
-                          y0=y0 + (2 - c) * lado * 1.6, y1=y0 + (3 - c) * lado * 1.6, fillcolor=BIVARIADA[c][i],
-                          opacity=1, line=dict(color="white", width=1))
-    for i, r in enumerate(inc_rot):
-        fig.add_annotation(x=x0 + (i + 0.5) * lado, y=y0 - 0.01, xref="paper", yref="paper", text=r, showarrow=False,
-                           yanchor="top", font=dict(size=10, color=TEXTO_2))
-    for c, r in enumerate(cob_rot):
-        fig.add_annotation(x=x0 + 3 * lado + 0.005, y=y0 + (2.5 - c) * lado * 1.6, xref="paper", yref="paper",
-                           text=r, showarrow=False, xanchor="left", font=dict(size=10, color=TEXTO_2))
-    fig.add_annotation(x=x0 + 1.5 * lado, y=y0 - 0.06, xref="paper", yref="paper", showarrow=False, yanchor="top",
-                       text="incidência no ano<br>(casos por 100 mil)", font=dict(size=11, color=TEXTO_2))
-    fig.add_annotation(x=x0 + 3 * lado + 0.005, y=y0 + 3 * lado * 1.6 + 0.04, xref="paper", yref="paper",
-                       showarrow=False, xanchor="left", text="cobertura D1", font=dict(size=11, color=TEXTO_2))
+                         currentvalue=dict(prefix="ano: ", font=dict(size=15, color=TEXTO)),
+                         font=dict(size=12, color=TEXTO_2))])
     return fig
 
 

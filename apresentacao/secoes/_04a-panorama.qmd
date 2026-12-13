@@ -6,43 +6,26 @@ import sys
 sys.path.insert(0, "graficos")
 from tema import mostrar
 import historico
-import panorama
 ```
 
-## Sarampo nos estados em oito anos entre 1997 e 2026 {.interativo}
+## Incidência de sarampo por UF em anos selecionados, 1997 a 2026 {.interativo}
 
 ```{python}
 mostrar(historico.ondas_sarampo())
 ```
 
 ::: {.fonte}
-Incidência anual por UF (casos confirmados por 100 mil hab.) nos anos de maior número de casos e nos dois mais
-recentes. Casos: tabela oficial do MS até 2006 e SINAN depois (ano de notificação). População: IBGE/DATASUS.
+Incidência anual por UF (casos confirmados por 100 mil hab.) na epidemia de 1997, no surto de 2013-2015 (2014), em
+quatro anos do surto de 2018-2022 e nos dois anos mais recentes. Casos: tabela oficial do MS até 2006 e SINAN depois (ano de
+notificação). População: IBGE/DATASUS. *2026 até setembro.
 :::
 
 ::: notes
 Adaptado da "Matriz 1: as ondas espaciais do sarampo" de Breno Ortiz Nalin, notebook 11 arquivado, seção 2. Refeito
 em Plotly com as classes de incidência do tema e títulos só descritivos (ano e total de casos). Estende o panorama
 para antes do recorte de 2007, mostrando a epidemia de 1997.
-:::
-
-## Cobertura e incidência em cada estado de 2007 a 2026 {.interativo}
-
-::: {.como-ler}
-Cada hexágono é um estado: a linha azul é a cobertura ano a ano (tracejado = meta de 95%) e a faixa embaixo, a incidência.
-:::
-
-```{python}
-mostrar(panorama.grade_uf())
-```
-
-::: {.fonte}
-Cartograma hexagonal: cada hexágono é uma UF, na posição aproximada. Cobertura: SI-PNI (CPNI até 2016, TabNet 2017-2022, nominal + SINASC desde 2023). Casos: SINAN. População: IBGE/DATASUS.
-:::
-
-::: notes
-Adaptado do cartograma hexagonal de Breno Ortiz Nalin, notebook 10 arquivado, seção 4: as posições dos hexágonos são as dele (HEX_COORDS); dentro de cada hexágono, a série da UF. Linha azul: cobertura D1 anual da UF; faixa colorida embaixo: incidência do ano nas mesmas classes do mapa. Passar o mouse mostra os valores do ano.
-Atenção: a cobertura de 2024-2026 vem da base nominal, sob a suspeita sobre a 1ª dose (data/referencia/investigacao_divergencias.md).
+Os anos foram escolhidos, não são os oito maiores: 1998 (2.781 casos) ficou de fora para mostrar 2014, o surto de
+PE e CE, que aconteceu com cobertura nacional acima da meta.
 :::
 
 ## Cobertura da 1ª dose nos estados mês a mês {.interativo}
@@ -56,12 +39,28 @@ mostrar(historico.cobertura_uf_mes())
 ```
 
 ::: {.fonte}
-Cobertura D1 em 12 meses móveis, crianças de 1 ano. Linha "Brasil" no topo; UFs agrupadas por região, na ordem do código do IBGE. Doses: SI-PNI (TabNet até 2022, nominal desde 2023); população-alvo: SINASC.
+Cobertura D1 em 12 meses móveis, crianças de 1 ano. Linha "Brasil" no topo; UFs agrupadas por região, na ordem do
+código do IBGE. Doses: SI-PNI (TabNet até 2022, base nominal desde 2023); população-alvo: SINASC.
 :::
 
 ::: notes
-Recriado a partir de notebooks/12-sarampo-e-vacinacao-no-brasil-2007-2026.ipynb, seção 4 "Onde a cobertura caiu", segundo gráfico.
-Ordem das UFs: a do código do IBGE (padrão oficial), que já agrupa por região: Norte (RO 11, AC 12, AM 13, RR 14, PA 15, AP 16, TO 17), Nordeste (MA 21 a BA 29), Sudeste (MG 31, ES 32, RJ 33, SP 35), Sul (PR 41, SC 42, RS 43) e Centro-Oeste (MS 50, MT 51, GO 52, DF 53).
-Cobertura acima de 100%: a cobertura do SI-PNI é doses aplicadas (por local de aplicação) dividido pela população-alvo, que para 1 ano é o número de nascidos vivos do ano anterior (SINASC). Passa de 100% quando a UF vacina crianças de outras UFs ou fora da idade-alvo, quando o denominador fica abaixo da população real (sub-registro ou migração) e quando há registro em duplicidade. CE e RO têm os maiores valores em 2015-2017 (110% e 107%).
-Atenção: a cobertura de 2024-2026 vem da base nominal, sob a suspeita sobre a 1ª dose (data/referencia/investigacao_divergencias.md).
+Recriado a partir de notebooks/12-sarampo-e-vacinacao-no-brasil-2007-2026.ipynb, seção 4 "Onde a cobertura caiu",
+segundo gráfico. Técnica orientada a pixel: cada célula é um par UF × mês.
+Ordem das UFs: a do código do IBGE, que já agrupa por região: Norte (RO 11 a TO 17), Nordeste (MA 21 a BA 29),
+Sudeste (MG 31 a SP 35), Sul (PR 41 a RS 43) e Centro-Oeste (MS 50 a DF 53).
+Valores acima de 100% entram na mesma classe "95% ou mais": a cobertura é doses aplicadas (por local de aplicação)
+dividido pelos nascidos vivos do ano anterior (SINASC), e passa de 100% quando a UF vacina crianças de outras UFs ou
+fora da idade-alvo, quando o denominador fica abaixo da população real ou quando há registro duplicado. Nas médias
+anuais de 2015-2017, CE e RO têm os maiores valores (110% e 107%).
+O que olhar: a faixa azul até 2014 vira laranja a partir de 2015 em quase todas as UFs, antes do surto de 2018.
+Atenção: este gráfico usa outra medida que a série anual. Aqui são as doses de 1ª dose aplicadas em crianças de 1 ano
+nos últimos 12 meses (TabNet, doses mensais) sobre os nascidos vivos; a série anual usa a cobertura publicada pelo
+SI-PNI. Por isso os valores não coincidem: na linha Brasil, dez/2015 = 93,6%, dez/2016 = 94,0% e dez/2017 = 94,8%,
+contra 96,1%, 95,4% e 86,2% na série anual. Nas duas medidas a cobertura fica abaixo da meta antes de 2018, mas aqui
+a queda aparece em 2015 e não em 2017. De 2012 a 2023 as duas medidas ficam a 1-3 pontos uma da outra em quase
+todos os anos; 2017 é a única diferença grande (8,5 pontos): as doses D1 de 2017 (2,71 milhões) são parecidas com as
+de 2016 (2,84 milhões) e 2018 (2,63 milhões), então a queda da cobertura oficial de 2017 não aparece no registro de
+doses. 2017 foi o ano da passagem do SI-PNI do registro agregado para o nominal, o que pode explicar a diferença,
+mas não temos fonte que confirme. Os números citados na fala são sempre os da série anual.
+Em 2024-2025 a 1ª dose da base nominal parece subestimada (slide de limitações).
 :::

@@ -7,13 +7,12 @@ sys.path.insert(0, "graficos")
 from tema import mostrar
 import historico
 import municipios
-import perfil
 ```
 
 ## Cobertura vacinal e casos no Brasil de 2007 a 2026 {.interativo}
 
 ::: {.como-ler}
-Três painéis no mesmo eixo dos anos: cobertura, casos (escala log) e quantas UFs atingiram a meta.
+Três painéis no mesmo eixo dos anos: cobertura, casos (escala logarítmica) e quantas UFs atingiram a meta.
 :::
 
 ```{python}
@@ -21,20 +20,25 @@ mostrar(historico.serie_nacional())
 ```
 
 ::: {.fonte}
-Cobertura: SI-PNI (CPNI até 2016, TabNet 2017-2022, nominal + SINASC desde 2023). Casos: SINAN. *2026 parcial (até setembro).
+Cobertura: SI-PNI (CPNI até 2016, TabNet 2017-2022, nominal + SINASC desde 2023). Casos: SINAN, ano de notificação.
+*2026 até setembro.
 :::
 
 ::: notes
-Recriado a partir de notebooks/12-sarampo-e-vacinacao-no-brasil-2007-2026.ipynb, seções 0 "Fontes e quebras de série" e 1 "Brasil, por ano".
-Trocas de fonte da cobertura (não marcadas no gráfico): CPNI até 2016, TabNet 2017-2022 e base nominal + SINASC desde 2023. Divergência de 2017: o TabNet dá 86,2% para a D1 e o CPNI do FTP, 90,9%; usamos o TabNet, que recebeu as atualizações até 2023.
-Cobertura acima de 100%: a cobertura do SI-PNI é doses aplicadas (por local de aplicação) dividido pela população-alvo, que para 1 ano é o número de nascidos vivos do ano anterior (SINASC). Passa de 100% quando a UF vacina crianças de outras UFs ou fora da idade-alvo, quando o denominador fica abaixo da população real (sub-registro ou migração) e quando há registro em duplicidade. CE e RO têm os maiores valores em 2015-2017 (110% e 107%).
-Atenção: a cobertura de 2024-2026 vem da base nominal, sob a suspeita sobre a 1ª dose (data/referencia/investigacao_divergencias.md).
+Recriado a partir de notebooks/12-sarampo-e-vacinacao-no-brasil-2007-2026.ipynb, seções 0 "Fontes e quebras de série"
+e 1 "Brasil, por ano".
+O que olhar: a 1ª dose fica acima de 95% até 2016 e cai para 86,2% em 2017, um ano antes da volta do vírus. O
+número de UFs na meta já vinha caindo: 25 em 2014, 14 em 2015 e em 2016, 4 em 2017. A 2ª dose cai antes e mais:
+92,9% em 2014, 72,9% em 2017 e 53,2% em 2021.
+Um contraexemplo: em 2013-2015 houve surto em PE e CE (835 casos em 2014) com cobertura nacional acima da meta. Cobertura alta na média não impede surtos localizados.
+Os casos estão em escala logarítmica porque vão de 1 a 21.741; cada ponto tem o valor no hover.
+A cobertura muda de fonte em 2017 e em 2023 (ver limitações); a série acompanha a estimativa da OMS/UNICEF nesses anos.
 :::
 
-## Incidência ao longo da linha da cobertura no Brasil {.interativo}
+## Cobertura, casos e estados com casos no Brasil, ano a ano {.interativo}
 
 ::: {.como-ler}
-A linha é a cobertura de cada ano; as bolhas marcam os anos com casos (maior e mais escura = mais incidência).
+A linha é a cobertura de cada ano; a área da bolha é o número de casos e a cor, em quantos estados eles apareceram.
 :::
 
 ```{python}
@@ -42,18 +46,22 @@ mostrar(historico.linha_do_tempo_nacional())
 ```
 
 ::: {.fonte}
-Linha: cobertura D1 no ano. Bolhas: cor = incidência no ano; área = casos confirmados. Fontes: SI-PNI, SINAN e IBGE/DATASUS. *2026 parcial.
+Linha: cobertura D1 no ano. Bolhas: área = casos confirmados no país; cor = número de UFs com pelo menos um caso.
+Fontes: SI-PNI e SINAN. *2026 até setembro.
 :::
 
 ::: notes
-Substitui a dispersão conectada: o tempo fica no eixo x e a incidência entra como cor e tamanho de cada ano. Trocas de fonte da cobertura (não marcadas): CPNI até 2016, TabNet 2017-2022, nominal desde 2023.
-Atenção: a cobertura de 2024-2026 vem da base nominal, sob a suspeita sobre a 1ª dose (data/referencia/investigacao_divergencias.md).
+Substitui a dispersão conectada: o tempo fica no eixo x. A área mostra o volume e a cor, o alcance: quantas UFs
+tiveram casos no ano (antes a cor repetia a incidência, que no nível nacional diz o mesmo que o número de casos).
+As bolhas grandes de 2018-2020 aparecem logo depois do primeiro ano abaixo da meta (2017). O surto também foi o mais
+espalhado da série: 13 UFs com casos em 2018, 24 em 2019 e 23 em 2020; de 2007 a 2017 o máximo foi 10 (2011).
+A cobertura volta a subir em 2018-2019, durante o surto, e cai de novo em 2020-2021, quando os casos já diminuíam.
 :::
 
 ## Cobertura e incidência nos municípios ano a ano {.interativo}
 
 ::: {.como-ler}
-A cor junta as duas variáveis (legenda 3 × 3): laranja = cobertura baixa sem casos, roxo escuro = cobertura baixa com casos.
+A cor combina as duas variáveis; o número em cada quadrado da legenda é quantos municípios estão naquela combinação no ano.
 :::
 
 ```{python}
@@ -61,36 +69,20 @@ mostrar(municipios.mapa_bivariado())
 ```
 
 ::: {.fonte}
-Mapa bivariado: cor = combinação de 3 classes de cobertura D1 e 3 de incidência no ano (legenda 3 × 3). Use a barra para mudar o ano. Fontes: SI-PNI, SINAN e IBGE/DATASUS.
+Mapa bivariado: cor = combinação de 3 classes de cobertura D1 e 3 de incidência no ano. Use a barra para mudar o ano.
+Fontes: SI-PNI, SINAN e IBGE/DATASUS.
 :::
 
 ::: notes
-Novo (coroplético bivariado, técnica multivariada). Tons laranja: cobertura abaixo da meta sem casos; violeta: casos com cobertura na meta; roxo escuro: casos com cobertura baixa.
-Limites lastreados nos dados de 2008-2026 (todos os municípios-ano): cobertura = meta de 95% e a mediana dos municípios-ano abaixo da meta (83,7%), que divide os abaixo da meta em duas metades; incidência = zero e a mediana dos municípios-ano com casos (5,6 por 100 mil), que divide os com casos em duas metades. Os valores são recalculados a cada execução.
-Cobertura municipal: doses aplicadas no município sobre os nascidos vivos do ano anterior; em municípios pequenos oscila muito (de 0% a bem mais de 100%) porque o denominador é pequeno e há vacinação de crianças de municípios vizinhos.
-Atenção: a cobertura de 2024-2026 vem da base nominal, sob a suspeita sobre a 1ª dose (data/referencia/investigacao_divergencias.md).
+Coroplético bivariado (display 2D padrão com cor composta). Linhas da legenda: cobertura D1 de 95% ou mais (meta),
+de 80% a 95% e abaixo de 80% (os mesmos cortes do mapa de calor). Colunas: sem casos, até 5 casos por 100 mil e
+5 ou mais. Os municípios sem casos ficam em tons claros, para os com casos chamarem a atenção.
+Leitura de 2019 (contagens da legenda): 13,5% dos municípios abaixo da meta tiveram casos, contra 10,2% dos que
+estavam na meta. Os municípios abaixo da meta tinham 58% da população e concentraram 80% dos casos do ano (só a capital
+paulista teve 43% dos casos). Em 2020, 8,5% contra 3,0%.
+A relação existe, mas a maioria dos municípios abaixo da meta não teve nenhum caso. A cobertura é a do mesmo ano dos
+casos, que pode ter subido por causa da vacinação durante o surto.
+Cobertura municipal: doses aplicadas no município sobre os nascidos vivos do ano anterior; em municípios pequenos
+oscila muito (de 0% a bem mais de 100%) porque o denominador é pequeno e há vacinação de crianças de municípios vizinhos.
 :::
 
-## Perfil das UFs em cinco indicadores {.interativo}
-
-::: {.como-ler}
-Cada linha é um estado cruzando cinco eixos: linhas paralelas entre dois eixos = relação direta; cruzadas = relação inversa.
-:::
-
-```{python}
-mostrar(perfil.coordenadas_paralelas())
-```
-
-::: {.fonte}
-Coordenadas paralelas: uma linha por UF, cada eixo do menor ao maior valor entre as UFs. Em destaque, as 6 UFs
-de maior incidência no surto; o menu troca o destaque por região. Fontes: SI-PNI, SINAN, IBGE (PNAD Contínua 2024).
-:::
-
-::: notes
-Novo (técnica de projeção geométrica), refeito para leitura mais fácil: 5 eixos em vez de 8, destaque de um grupo
-de UFs por vez e hover com os valores de cada UF. Eixos: cobertura D1 média de 2015-2017, incidência acumulada
-de 2018-2020 (log), cobertura D1 média de 2020-2022, abandono D1→D2 médio de 2020-2022 e renda per capita 2024.
-Leitura: linhas que sobem ou descem juntas entre dois eixos vizinhos indicam relação entre os indicadores.
-Ideia das coordenadas paralelas do notebook 13 (arquivado).
-Atenção: a cobertura de 2020-2022 vem do TabNet; não usa a base nominal.
-:::

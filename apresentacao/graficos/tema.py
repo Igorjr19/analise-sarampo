@@ -25,11 +25,12 @@ TEXTO, TEXTO_2, APAGADO, GRADE, SEM_DADO = "#0b0b0b", "#52514e", "#898781", "#e1
 ZERO = "#efeee9"           # célula com valor zero (mais clara que "sem dado")
 META = 95.0
 
-# Cobertura: abaixo de 95% a cor aquece (rampa laranja) conforme se afasta da meta; de 95% para cima, azul
-COBERTURA = dict(limites=[0, 70, 80, 90, 95, 100, np.inf],
-                 cores=[RAMPA_LARANJA[4], RAMPA_LARANJA[3], RAMPA_LARANJA[1], RAMPA_LARANJA[0],
-                        RAMPA_AZUL[1], RAMPA_AZUL[3]],
-                 rotulos=["< 70%", "70-80%", "80-90%", "90-95%", "95-100%", "≥ 100%"])
+# Cobertura: abaixo de 95% a cor aquece (rampa laranja) conforme se afasta da meta; de 95% para cima, uma
+# única classe azul. Valores acima de 100% não recebem cor própria: em geral vêm do denominador (vacinação de
+# crianças de outras áreas, nascidos vivos subestimados), não de uma cobertura "melhor".
+COBERTURA = dict(limites=[0, 70, 80, 90, 95, np.inf],
+                 cores=[RAMPA_LARANJA[4], RAMPA_LARANJA[3], RAMPA_LARANJA[1], RAMPA_LARANJA[0], RAMPA_AZUL[3]],
+                 rotulos=["< 70%", "70-80%", "80-90%", "90-95%", "≥ 95%"])
 # Incidência (casos por 100 mil hab.): rampa violeta, com o zero em cinza-claro
 INCIDENCIA = dict(limites=[0, 1e-9, 0.1, 1, 5, 20, np.inf],
                   cores=[ZERO] + RAMPA_VIOLETA,
@@ -82,12 +83,12 @@ def barra_classes(escala, titulo, **kw) -> dict:
 # ---------------------------------------------------------------- layout
 def layout(fig: go.Figure, altura=520, largura=1150, **kw) -> go.Figure:
     kw.setdefault("margin", dict(l=10, r=10, t=30, b=10))
-    fig.update_layout(template="simple_white", width=largura, height=altura, font=dict(size=14, color=TEXTO),
+    fig.update_layout(template="simple_white", width=largura, height=altura, font=dict(size=15, color=TEXTO),
                       separators=",.", plot_bgcolor="white", paper_bgcolor="white",
-                      hoverlabel=dict(bgcolor="white", font_size=13),
+                      hoverlabel=dict(bgcolor="white", font_size=14),
                       shapedefaults=dict(opacity=1, fillcolor="rgba(0,0,0,0)"), **kw)
-    fig.update_xaxes(linecolor=GRADE, tickcolor=GRADE, tickfont=dict(color=TEXTO_2))
-    fig.update_yaxes(linecolor=GRADE, tickcolor=GRADE, tickfont=dict(color=TEXTO_2), gridcolor=GRADE)
+    fig.update_xaxes(linecolor=GRADE, tickcolor=GRADE, tickfont=dict(color=TEXTO_2, size=13))
+    fig.update_yaxes(linecolor=GRADE, tickcolor=GRADE, tickfont=dict(color=TEXTO_2, size=13), gridcolor=GRADE)
     return fig
 
 
@@ -142,7 +143,7 @@ def mapa_uf(geo, valores: pd.Series, escala, titulo_legenda, hover: list[str]) -
 def titulos_paineis(fig: go.Figure, n: int):
     """Títulos de subgráfico discretos, alinhados à esquerda."""
     for a in fig.layout.annotations[:n]:
-        a.update(font=dict(size=13, color=TEXTO_2), x=0, xanchor="left")
+        a.update(font=dict(size=14, color=TEXTO_2), x=0, xanchor="left")
 
 
 def hover_comum(fig: go.Figure):

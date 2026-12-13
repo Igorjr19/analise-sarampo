@@ -3,23 +3,29 @@
 ## Fontes e obtenção
 
 ::: {.tabela-compacta}
-| Fonte | O que traz | Período | Como chega |
+| Fonte | Conteúdo | Período | Forma de acesso |
 |---|---|---|---|
 | **SINAN** (ficha EXAN) | notificações de sarampo e rubéola, com classificação final | 2007-2026 | FTP DATASUS, `.dbc` anual |
 | **SI-PNI agregado** (CPNI e DPNI) | cobertura anual e doses mensais por município | 1994-2019 | FTP DATASUS, `.dbf` anual |
 | **SI-PNI nominal** (RNDS) | cada dose aplicada, anonimizada: 61 milhões com componente sarampo | 2020-2026 | S3 do Ministério da Saúde, `.zip` mensal de 1 a 5 GB |
 | **SINASC** | nascidos vivos por município (população-alvo da cobertura) | 1994-2026 | FTP DATASUS, `.dbc` |
 | **IBGE e DATASUS** | população por município e idade, malhas das UFs e dos municípios | 1994-2026 | API do IBGE e FTP DATASUS |
-| **Referências oficiais** | TabNet (cobertura e doses) e tabela de casos do MS | 1990-2026 | consultas salvas em `data/referencia/` |
+| **TabNet** (SI-PNI) | cobertura anual por UF e doses mensais | 1994-2022 | consultas salvas em `data/referencia/` |
+| **Tabela oficial do MS** | casos e óbitos por UF e ano | 1990-2026 | PDF do MS: casos antes de 2007 e conferência do SINAN |
 :::
 
 ::: {.fonte}
-O SI-PNI agregado foi descontinuado em 2019 e a base nominal começa em 2020; o TabNet cobre a emenda.
+Cobertura anual: CPNI até 2016, TabNet de 2017 a 2022 e base nominal + SINASC desde 2023. Doses mensais: TabNet até 2019 e base nominal desde 2020.
 :::
 
 ::: notes
-Quatro sistemas do DATASUS mais o IBGE, todos baixados por código (nada manual). As referências oficiais
-não entram na análise: servem para conferir os números da pipeline.
+Quatro sistemas do DATASUS mais o IBGE, todos baixados por código, sem passo manual.
+O TabNet entra na análise em dois pontos: é a fonte da cobertura de 2017 a 2022 (o arquivo do FTP desses anos é
+uma versão antiga, e o de 2019 está incompleto) e das doses mensais até 2019. Nos outros anos ele serve para conferir
+o nosso cálculo. A tabela de casos do MS tem dois usos: dá os casos de antes de 2007 (só o mapa de 1997 usa) e
+confere os números do SINAN de 2007 em diante. Nos gráficos, de 2007 em diante, os casos são sempre os do SINAN.
+Ela aparece separada porque é um número consolidado pelo Ministério, enquanto o SINAN do FTP é a base de
+notificações, ainda preliminar nos anos recentes: os dois não precisam bater caso a caso.
 SI-PNI nominal: 81 meses (jan/2020 a set/2026), 61.034.923 doses de 39,2 milhões de pacientes distintos.
 :::
 
@@ -31,7 +37,7 @@ Arquitetura medalhão em Python: cada camada lê só a anterior
 ::::: {.camada .bronze}
 [Bronze]{.nome}
 
-dado como veio da fonte
+dados brutos, como disponibilizados
 
 - download automático das fontes
 - `.dbc` do DATASUS descompactado
@@ -46,10 +52,10 @@ dado como veio da fonte
 ::::: {.camada .silver}
 [Silver]{.nome}
 
-dado limpo
+dados padronizados
 
 - colunas legíveis e tipadas
-- duplicatas e diluentes fora
+- remoção de duplicatas e diluentes
 
 [8,9 GB]{.tamanho}
 :::::
@@ -71,7 +77,7 @@ pronto para análise
 ::::::
 
 ::: {.apoio}
-Dados armazenados no **Azure Blob Storage** · gold conferida com os números oficiais do Ministério da Saúde
+Dados armazenados no **Azure Blob Storage** · casos conferidos com a tabela do MS e cobertura com o TabNet
 :::
 
 ::: {.fonte}
@@ -83,15 +89,50 @@ A ideia central: a bronze guarda o dado bruto (dá para refazer tudo sem voltar 
 a gold agrega. De 35 GB chegamos a 19 MB.
 Detalhes, se perguntarem: 22 passos numerados em pipeline/; o .dbc do DATASUS é descomprimido por código
 próprio (a biblioteca usual não instala no Windows); a base nominal (61 milhões de doses) é processada em
-partes com DuckDB; a validação compara 2.506 valores de casos, óbitos e cobertura com o MS, sem divergência
-sem explicação; 26 testes automáticos cobrem as regras críticas.
+partes com DuckDB; 26 testes automáticos cobrem as regras críticas.
+Validação: 1.120 valores de casos e óbitos (2007-2026) comparados com a tabela do MS, com 1.110 dentro da tolerância,
+8 divergências documentadas e 2 preliminares; a cobertura calculada de 1994 a 2016 coincide com a do TabNet (diferença de até 0,1 ponto em 4 casos do
+monovalente).
 :::
 
 ## Limitações dos dados
 
-- **2026 parcial**: o SINAN extraído vai até as notificações de 23/09/2026 (será atualizado com a reexecução
-  da pipeline do SINAN), e o ano da data de corte é parcial em todas as fontes
-- **2019** incompleto no SI-PNI agregado (o arquivo termina em maio); o TabNet cobre o ano
-- **2017** muda a fonte da cobertura (CPNI para TabNet): parte da queda vem da troca
-- **SINAN preliminar**: o DATASUS revisa a base com o tempo
-- **Base nominal** só a partir de 2020: doses anteriores do paciente não aparecem na numeração
+- **2026 parcial**: o SINAN abrange as notificações até 23/09/2026; as posteriores, incluindo um surto no
+  Amazonas, não foram incluídas
+- **Três fontes de cobertura**: arquivos do FTP até 2016, TabNet de 2017 a 2022 e base nominal desde 2023. Nenhuma
+  cobre o período completo; nos anos de sobreposição, os valores diferem ligeiramente, mas a tendência se mantém
+- **1ª dose de 2024 e 2025 provavelmente subestimada** na base nominal, em anos posteriores ao surto de 2018-2022
+- **SINAN preliminar**: a base é revisada periodicamente pelo DATASUS, e os totais podem divergir dos boletins do Ministério
+- **Cobertura municipal**: doses por local de aplicação divididas pelos nascidos vivos; em municípios pequenos
+  pode ultrapassar 100% ou oscilar bastante
+
+::: notes
+Números para a fala, se perguntarem: 2026 tem 47 casos no SINAN até 23/09; o Ministério contava 75 até 08/12.
+Em 2017 o TabNet dá 86,2% e o arquivo antigo do FTP, 90,8% (os dois abaixo da meta). A 1ª dose da base nominal dá
+85,3% (2024) e 86,0% (2025), contra 96% e 90% da estimativa da OMS/UNICEF.
+Por que costurar fontes e não usar uma só: nenhuma cobre 2007-2026. Os arquivos agregados do FTP (CPNI e DPNI) vão
+até 2019, e os de 2017 a 2019 são versões antigas ou incompletas; o TabNet vai até 2022 (atualizado até maio de
+2023); a base nominal só existe desde 2020 e é a fonte oficial da cobertura a partir de 2023. Em cada ano usamos a
+fonte mais completa, e conferimos as emendas: de 1994 a 2016 nosso cálculo coincide com o TabNet.
+Por que essas limitações pesam pouco nas conclusões:
+- A série que usamos acompanha a estimativa da OMS/UNICEF (WUENIC, indicador MCV1 do Global Health
+  Observatory) para a 1ª dose: 2017, 86,2%
+  contra 87%; 2020, 80,9% contra 79%; 2021, 74,9% contra 73%; 2022, 80,7% contra 81%; 2023, 89,7% contra 90%.
+  A WUENIC parte dos dados que o próprio país informa e os revisa com outras fontes; não é uma medida
+  independente, mas mostra que a OMS/UNICEF aceitou esses valores. A troca de fonte em 2017 e em 2023 não cria
+  degraus artificiais nessa comparação.
+- 2017: escolhemos o TabNet porque é a base que recebeu as atualizações até 2023; o arquivo CPNI do FTP para 2017
+  é uma versão anterior. A WUENIC (87%) e Moura, Neto e Souza-Santos (2024), com 85%, ficam perto do TabNet.
+  Com qualquer das duas versões, 2017 fica abaixo da meta, antes da reintrodução de 2018.
+- 2024-2025: a diferença está só na 1ª dose da base nominal (as doses D1 caem de 2,30 milhões em 2023 para 2,16
+  milhões em 2024, enquanto as D2 sobem). Esses anos não entram em nenhuma das duas perguntas, que tratam do período
+  até o surto de 2018-2022. Nos slides de 2025-2026, a cobertura é contexto, não argumento.
+- 2026: os 75 casos e o surto do Amazonas (31 casos) vêm da página "Situação epidemiológica" do Ministério da Saúde,
+  SE 49 (https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/sarampo/situacao-epidemiologica). Esses casos não
+  aparecem nos mapas; a análise de 2025-2026 cobre os casos notificados até setembro. A diferença não é só o AM: o MS
+  lista os 75 casos em SP (41), AM (31), AC (2) e RJ (1), enquanto o SINAN preliminar tem 12 confirmados de 2026 em
+  outras 10 UFs. Em 2025, o MS conta 38 e o SINAN, 41. Parte dos confirmados da base preliminar não entra na contagem
+  oficial.
+- Base nominal só desde 2020: doses anteriores do mesmo paciente não aparecem, o que pode afetar a classificação
+  de 1ª e 2ª dose em alguns registros.
+:::

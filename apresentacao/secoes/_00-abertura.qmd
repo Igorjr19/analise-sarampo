@@ -1,8 +1,8 @@
 ## {.center}
 
 ::: {.pergunta}
-A queda da cobertura vacinal precede da volta do sarampo ao Brasil?  
-A queda da cobertura vacinal sugere onde o surto foi mais intenso?
+A queda da cobertura vacinal antecedeu o retorno do sarampo?\
+As áreas com menor cobertura concentraram a maior incidência?
 :::
 
 ::: {.fragment .apoio}
@@ -10,9 +10,9 @@ A queda da cobertura vacinal sugere onde o surto foi mais intenso?
 :::
 
 ::: notes
-Pergunta norteadora: abrir com ela e voltar a ela nas conclusões.
-A primeira parte é sobre o tempo (ordem dos acontecimentos); a segunda é sobre o espaço
-(onde a cobertura era menor, houve mais casos?).
+Abrir com as duas perguntas e voltar a elas na conclusão.
+A primeira é sobre o tempo (o que veio antes); a segunda é sobre o espaço (onde a cobertura era menor,
+houve mais casos?).
 :::
 
 ## Visão geral
@@ -22,7 +22,3 @@ A primeira parte é sobre o tempo (ordem dos acontecimentos); a segunda é sobre
 3. Técnicas de visualização
 4. Resultados
 5. Conclusão
-
-::: notes
-[Tempo previsto da apresentação: __ min. Quem apresenta cada parte.]
-:::

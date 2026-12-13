@@ -18,18 +18,21 @@
 
 ## Vacinação
 
-- **Objetivo:** proteger cada pessoa vacinada e, com coberturas altas e homogêneas, interromper a
-  circulação do vírus na população (imunidade coletiva)
-- Por ser muito transmissível, o sarampo tem meta de cobertura de **95%** (Brasil, 2022)
-- Vacinas que protegem contra o sarampo: **tríplice viral**, a da rotina infantil, e também a
-  tetra viral e a dupla viral
+- **Objetivo:** proteger quem é vacinado e, com coberturas altas e homogêneas, interromper a circulação
+  do vírus na população (imunidade coletiva)
+- Como o sarampo é muito transmissível, a meta de cobertura é de **95%** (Brasil, 2024)
+- Vacinas com componente sarampo: **tríplice viral**, a da rotina infantil, além da tetra viral e da
+  dupla viral
 - Tríplice viral no calendário: **1ª dose aos 12 meses** e **2ª dose aos 15 meses**
 
 ::: notes
-- Imunidade coletiva e cobertura necessária dependem do número básico de reprodução (R0) do sarampo,
-  muito alto (faixa usual de 12 a 18): Guerra et al. (2017), The Lancet Infectious Diseases (https://doi.org/10.1016/S1473-3099(17)30307-9).
-- Meta de cobertura vacinal de 95% para a tríplice viral (SCR): Ministério da Saúde, Guia de Vigilância em
-  Saúde: Sarampo, 6ª edição revisada, 2022 (https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/sarampo/guia-de-vigilancia-em-saude-_-sarampo.pdf/view).
+- A cobertura necessária para a imunidade coletiva depende do número básico de reprodução (R0). O do sarampo
+  é muito alto: costuma ser citado entre 12 e 18, mas as estimativas publicadas variam bem mais do que essa
+  faixa. Guerra et al. (2017), The Lancet Infectious Diseases (https://doi.org/10.1016/S1473-3099(17)30307-9).
+- Meta de 95% para a tríplice viral (SCR): Ministério da Saúde, Guia de Vigilância em Saúde, volume 1,
+  6ª edição revisada, 2024, Quadro 5 ("Metas de CV e doenças preveníveis pelas vacinas do Calendário Nacional
+  de Vacinação"); o capítulo do sarampo está no mesmo volume
+  (https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/sarampo/guia-de-vigilancia-em-saude-_-sarampo.pdf/view).
 - Tríplice viral (sarampo, caxumba e rubéola), tetra viral (mais varicela) e dupla viral (sarampo e
   rubéola, usada no bloqueio de surtos); vacinação indicada de 12 meses a 59 anos: Ministério da Saúde,
   "Sarampo" (https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/sarampo).
@@ -41,72 +44,88 @@
 | Ano | Acontecimento |
 |---|---|
 | 2016 | Brasil recebe o certificado de eliminação do sarampo |
-| 2018 | Surto reintroduz o vírus a partir da região Norte |
-| 2019 | Transmissão endêmica retomada (mais de 21.700 casos); certificado perdido |
-| 2022 | Último caso endêmico, em junho |
-| 2024 | OPAS reverifica o Brasil como livre do sarampo |
-| 2025 | 38 casos, importados ou relacionados à importação |
-| 2026 | 75 casos até 08/12, ligados à importação do vírus; surto ativo só no AM |
-| Hoje | Brasil mantém a eliminação: há casos e surtos pontuais, mas sem circulação endêmica |
+| 2018 | O vírus volta a circular, a partir da região Norte |
+| 2019 | 21.741 casos; transmissão endêmica retomada e certificado perdido |
+| 2022 | Último caso de transmissão endêmica, em junho |
+| 2024 | A OPAS volta a certificar o Brasil como livre do sarampo |
+| 2025 | 41 casos, 26 deles em Campos Lindos (TO) |
+| 2026 | 47 casos até setembro, 29 deles na capital paulista |
+| nov/2026 | O Brasil mantém a eliminação; Bolívia, México e Estados Unidos perdem o status |
 
-: {tbl-colwidths="[10,90]"}
+: {tbl-colwidths="[12,88]"}
+
+::: {.fonte}
+Casos de 2019, 2025 e 2026: SINAN (DATASUS), notificações até 23/09/2026.
+:::
 
 ::: notes
 - Certificado em 2016, reintrodução em 2018 pela região Norte e perda do certificado em 2019:
   Sato et al. (2023) (https://doi.org/10.1590/1413-81232023282.19172022).
-- Mais de 21.700 casos em 2019, último caso endêmico em junho de 2022 e reverificação em 12/11/2024:
-  OPAS, "OPAS verifica que o Brasil é mais uma vez um país livre do sarampo" (https://www.paho.org/pt/noticias/12-11-2024-opas-verifica-que-brasil-e-mais-uma-vez-um-pais-livre-do-sarampo).
-- Casos de 2025 (38) e de 2026 (75 até 8/12, SE 49), estados, surto ativo no AM e origem no Peru:
-  Ministério da Saúde, "Situação Epidemiológica do Sarampo" (https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/sarampo/situacao-epidemiologica).
-- Manutenção da eliminação em nov/2026, casos de 2026 associados à importação e perda do status por
-  Bolívia, México e Estados Unidos (circulação por 12 meses ininterruptos): Ministério da Saúde,
-  "Brasil mantém eliminação do sarampo após avanço da doença em países das Américas", 17/11/2026 (https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/brasil-mantem-eliminacao-do-sarampo-apos-avanco-da-doenca-em-paises-das-americas).
+- Retomada da transmissão endêmica em 2019, último caso endêmico em junho de 2022 e nova certificação em
+  12/11/2024: OPAS, "OPAS verifica que o Brasil é mais uma vez um país livre do sarampo"
+  (https://www.paho.org/pt/noticias/12-11-2024-opas-verifica-que-brasil-e-mais-uma-vez-um-pais-livre-do-sarampo).
+  A OPAS fala em "mais de 21.700 casos" em 2019; o SINAN dá 21.741.
+- Contagens de 2019, 2025 e 2026: SINAN, as mesmas dos gráficos. O SINAN do FTP vai até setembro de 2026;
+  o Ministério da Saúde contava 75 casos até 08/12/2026, com um surto no Amazonas que ainda não está na nossa base
+  (ver o slide de limitações).
+- Manutenção da eliminação em novembro de 2026, casos de 2026 associados à importação do vírus e perda do
+  status por Bolívia, México e Estados Unidos (circulação por 12 meses seguidos): Ministério da Saúde,
+  "Brasil mantém eliminação do sarampo após avanço da doença em países das Américas", 17/11/2026
+  (https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/brasil-mantem-eliminacao-do-sarampo-apos-avanco-da-doenca-em-paises-das-americas).
 :::
 
 ## Histórico da vacinação contra o sarampo
 
 | Período | Vacinação no Brasil |
 |---|---|
-| Anos 1960 | Introdução da vacina contra o sarampo |
 | 1973 | Criação do Programa Nacional de Imunizações (PNI) |
 | Anos 1980 | Cerca de 100 mil casos de sarampo por ano |
-| 1992-2000 | Tríplice viral entra na rotina, de forma gradual entre os estados |
-| 1990-2016 | Cobertura acima da meta de **95%** |
-| 2017 | Cobertura cai para **85%** |
+| 1992-2000 | Tríplice viral entra na rotina aos poucos, estado por estado |
+| 1994-1996 | Cobertura da vacina contra o sarampo entre **71%** e **87%** |
+| 1997-2016 | Cobertura de **95% ou mais** em todos os anos |
+| 2017 | 1ª dose cai para **86,2%** |
 | 2018 | **92,6%** na 1ª dose e **76,9%** na 2ª |
-| 2021 | 2ª dose em **54,4%**, contra 91,0% em 2014 |
-| 2022-2023 | Cobertura de **81%** e **87%**, ainda abaixo da meta |
+| 2021 | 1ª dose em **74,9%**; 2ª dose em **53,2%**, contra 92,9% em 2014 |
+| 2022 | 1ª dose em **80,7%**, ainda abaixo da meta |
 
 : {tbl-colwidths="[16,84]"}
 
+::: {.fonte}
+Coberturas: SI-PNI, TabNet (DATASUS). Vacina monovalente até 2001 e 1ª dose da tríplice viral a partir de 2002.
+:::
+
 ::: notes
-- Introdução da vacina nos anos 1960 e da tríplice viral entre 1992 e 2000: conferido pelo grupo
-  (as fontes divergem entre 1992 e 1993 para o início; adotamos 1992, do Ministério da Saúde).
 - Criação do PNI em 1973 e cerca de 100 mil casos por ano nos anos 1980: Domingues et al. (2020),
   Cadernos de Saúde Pública (https://doi.org/10.1590/0102-311X00222919).
-- Cobertura acima de 95% entre 1990 e 2016 e 85% em 2017: Moura, Neto e Souza-Santos (2024),
-  Revista Panamericana de Salud Pública (https://doi.org/10.26633/RPSP.2024.34).
-- Coberturas de 2018 (92,6% e 76,9%), com acúmulo de suscetíveis e retorno do sarampo no mesmo ano:
-  Domingues et al. (2020) (https://doi.org/10.1590/0102-311X00222919).
-- 2ª dose de 91,0% (2014) para 54,4% (2021): Moura, Neto e Souza-Santos (2023), Epidemiologia e
-  Serviços de Saúde (https://doi.org/10.1590/S2237-96222023000300004.pt).
-- Para a fala: entre 2006 e 2020 a cobertura municipal da 1ª dose caiu em média 1,2 ponto por ano,
-  mais rápido nos municípios mais pobres, e em 2020 menos da metade dos municípios atingiu 95%
-  (exceto no Sudeste): Godin et al. (2023), PLOS Global Public Health (https://doi.org/10.1371/journal.pgph.0002027).
-- Coberturas de 81% (2022) e 87% (2023): OPAS (2024) (https://www.paho.org/pt/noticias/12-11-2024-opas-verifica-que-brasil-e-mais-uma-vez-um-pais-livre-do-sarampo).
+- Implantação gradual da tríplice viral entre 1992 e 2000: Domingues (2013), apresentação do PNI na OPAS, em espanhol ("1992-2000: implantación progresiva da vacuna triple viral")
+  (https://paho.org/sites/default/files/PCV-CarlaDomingues2-BRA2013.pdf).
+- Todas as coberturas da tabela vêm do TabNet (SI-PNI), a mesma fonte dos gráficos. Vacina monovalente:
+  71,4% (1994), 86,9% (1995), 80,4% (1996) e de 95,3% a 108,6% entre 1997 e 2001. Tríplice viral, 1ª dose:
+  77,5% em 2000 e 88,4% em 2001, quando ainda era implantada; de 2002 a 2016, sempre 95% ou mais (95,4% em 2016).
+  Por isso não usamos o "acima de 95% desde 1990" de Moura, Neto e Souza-Santos (2024): o TabNet não confirma
+  os anos 1990.
+- 2017: o TabNet dá 86,2%. O arquivo antigo do FTP (CPNI) dá 90,8%, mas é uma versão anterior da base, que
+  não recebeu as atualizações posteriores. A estimativa da OMS/UNICEF (WUENIC) para 2017 é 87%, próxima do
+  TabNet. Detalhes no slide de limitações.
+- Para a fala: entre 2006 e 2020 a cobertura municipal da 1ª dose caiu em média 1,2% ao ano,
+  mais rápido nos municípios mais pobres, e em 2020 menos da metade dos municípios atingiu 95%, exceto no
+  Sudeste: Godin et al. (2023), PLOS Global Public Health (https://doi.org/10.1371/journal.pgph.0002027).
+- Os valores de 2018 coincidem com os de Domingues et al. (2020) e a queda da 2ª dose com a descrita por
+  Moura, Neto e Souza-Santos (2023), que trazem 91,0% (2014) e 54,4% (2021) numa extração mais antiga.
 :::
 
 ## Objetivo
 
-Realizar uma **análise visual exploratória** da cobertura vacinal contra o sarampo e da incidência
+Fazer uma **análise visual exploratória** da cobertura vacinal contra o sarampo e da incidência
 da doença no Brasil, de 2007 a 2026, por UF e por município.
 
-- **Descrever** a série histórica de vacinação e de incidência, no tempo e no espaço
+- **Descrever** a série histórica de vacinação e de casos, no tempo e no espaço
 - **Explorar** as perguntas norteadoras:
   1. A queda da cobertura vacinal antecedeu o retorno do sarampo?
   2. As áreas com menor cobertura concentraram a maior incidência?
+- **Caracterizar** os focos de 2025 e 2026 à luz das mesmas perguntas
 
-As visualizações descrevem padrões e levantam hipóteses; não estimam efeito causal da cobertura
+As visualizações descrevem padrões e levantam hipóteses. Elas não medem o efeito da cobertura
 sobre a incidência.
 
 ::: notes

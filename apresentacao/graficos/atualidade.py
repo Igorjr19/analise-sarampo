@@ -154,7 +154,7 @@ def focos_recentes(minimo=5) -> go.Figure:
     focos = tot[tot >= minimo].sort_values(ascending=False).index.tolist()
     nom = pd.read_parquet(GOLD / "demografia" / "gold_cobertura_nominal_municipio_ano.parquet")
     nom_uf = pd.read_parquet(GOLD / "demografia" / "gold_cobertura_nominal_uf_ano.parquet")
-    anos_cob = list(range(2020, 2027))
+    anos_cob = list(range(2023, 2027))  # só a base nominal + SINASC; 2020-2022 da série usa o TabNet
 
     fig = make_subplots(rows=2, cols=len(focos), shared_xaxes=False, vertical_spacing=0.2, horizontal_spacing=0.06,
                         row_heights=[0.55, 0.45],
@@ -167,8 +167,9 @@ def focos_recentes(minimo=5) -> go.Figure:
         fig.add_bar(x=s.index, y=s.values, marker_color=VIOLETA, showlegend=False, width=6 * 86400000,
                     hovertemplate="semana de %{x|%d/%m/%Y}: %{y} casos<extra></extra>", row=1, col=j)
         fig.update_xaxes(range=[pd.Timestamp("2025-01-01"), pd.Timestamp("2026-10-01")], dtick="M6",
-                         tickformat="%m/%Y", tickfont=dict(size=10), row=1, col=j)
-        fig.update_yaxes(tickformat="d", rangemode="tozero", row=1, col=j)
+                         tickformat="%m/%Y", tickfont=dict(size=12), row=1, col=j)
+        # contagens inteiras: com poucos casos o passo automático cai para 0,5 e repete rótulos ("2, 2, 1, 1")
+        fig.update_yaxes(tickformat="d", rangemode="tozero", dtick=1 if s.max() <= 6 else 2, row=1, col=j)
         mun = g["codigo_municipio"].unique()
         m = nom[nom["codigo_municipio"].isin(mun)].groupby("ano")[["doses_d1", "populacao_alvo"]].sum()
         cob_mun = (100 * m["doses_d1"] / m["populacao_alvo"]).reindex(anos_cob)
@@ -182,9 +183,9 @@ def focos_recentes(minimo=5) -> go.Figure:
                         row=2, col=j)
         fig.add_hline(y=META, line=dict(color=TEXTO_2, width=1, dash="dash"), row=2, col=j)
         fig.update_yaxes(range=[40, 125], ticksuffix="%", row=2, col=j)
-        fig.update_xaxes(dtick=2, tickfont=dict(size=10), row=2, col=j)
+        fig.update_xaxes(dtick=1, tickfont=dict(size=12), row=2, col=j)
     layout(fig, altura=540, legend=dict(orientation="h", x=1, xanchor="right", y=-0.08),
            margin=dict(l=10, r=10, t=40, b=40))
     for a in fig.layout.annotations[:2 * len(focos)]:
-        a.update(font=dict(size=13, color=TEXTO_2))
+        a.update(font=dict(size=14, color=TEXTO_2))
     return fig

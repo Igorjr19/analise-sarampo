@@ -1,74 +1,126 @@
 # Conclusão
 
-## Síntese: perguntas norteadoras
+## Respostas às perguntas norteadoras
 
-- **A queda da cobertura antecedeu o retorno? Sim.**
-  - A D1 caiu de > 95% (até 2016) para **86,2% em 2017** (só **4 UFs** na meta), antes da reintrodução em fev/2018; em 2020–2022, **nenhuma UF** atingiu a meta.
-- **A baixa cobertura indica onde o surto foi mais intenso? Só parcialmente.**
-  - Coincidiu com forte impacto no Norte (AM e PA), mas **49% dos municípios com casos em 2019** tinham D1 ≥ 95%, e milhares abaixo da meta ficaram zerados.
-  - Cobertura baixa cria vulnerabilidade, mas **importação/fronteiras**, **densidade** e **conectividade urbana** definiram onde o surto explodiu (RR, SP, RJ).
+**1. A queda da cobertura vacinal antecedeu o retorno do sarampo?** Sim, no tempo.
+
+- A cobertura da 1ª dose ficou abaixo da meta em 2017 (86,2%), antes da reintrodução do vírus em fevereiro de
+  2018; o número de UFs na meta caiu de 25 (2014) para 4 (2017).
+- A relação é de precedência temporal, não de causalidade: houve surto em 2013-2015 com cobertura alta, e 57% dos
+  casos de 2018-2022 ocorreram entre 15 e 39 anos.
+
+**2. As áreas com menor cobertura concentraram a maior incidência?** Em parte.
+
+- Estados: a cobertura anterior ao surto não ordenou a incidência. Com coberturas baixas semelhantes, o PA
+  registrou mais de 5 mil casos e o AC, nenhum.
+- Municípios: os abaixo da meta reuniam 58% da população e 80% dos casos de 2019, mas a maioria não registrou casos.
+- 2025: o maior foco ocorreu no TO, UF de maior cobertura no ano; os focos recentes acompanharam a introdução do vírus.
 
 ::: notes
-- Pergunta 1 (tempo): série nacional, linha do tempo com bolhas, mapa de calor UF × mês e cartograma hexagonal convergem — a perda de homogeneidade começa antes de 2018 (25 UFs na meta em 2014 → 14 em 2015–2016 → 4 em 2017; D2 recua de 92,9% em 2014 para 72,9% em 2017 e chega ao piso de 53,2% em 2021, com D1 em 74,9%). Ressalvar que parte do degrau de 2017 decorre da troca CPNI → TabNet.
-- Pergunta 2 (espaço): no mapa bivariado de 2019, 2.119 municípios com D1 < 95% tiveram 0 casos (2.820 em 2020), enquanto 317 de 647 municípios com casos (49,0%) tinham D1 ≥ 95%. Nas coordenadas paralelas, a correlação entre D1 pré-surto (2015–2017) e incidência estadual 2018–2020 é quase nula (0,06).
+- Pergunta 1: série nacional e linha do tempo com bolhas mostram a ordem; entre 2020 e 2022 nenhuma UF atingiu a meta; o mapa de calor também mostra a cobertura
+  abaixo da meta antes de 2018 (lá a queda aparece já em 2015, porque a medida é outra; ver a nota daquele slide). A perda de homogeneidade
+  começa antes de 2017: 25 UFs na meta em 2014, 14 em 2015 e 2016, 4 em 2017. A 2ª dose cai de 92,9% (2014) para
+  79,9% (2015) e 72,9% (2017). O degrau de 2017 aparece nas duas versões da base (86,2% no TabNet, 90,8% no arquivo
+  antigo do FTP), sempre abaixo da meta.
+- Pergunta 2: mapa de calor da cobertura e mapas de incidência (estados) e mapa bivariado (municípios). Cobertura
+  D1 anual de 2015 a 2017: AC 84%, 76% e 75%; PA 72%, 70% e 68%. Casos de 2018-2022: PA 5.496, AC nenhum. Em 2019, 13,5% dos municípios abaixo da
+  meta tiveram casos, contra 10,2% dos que estavam na meta.
+- O que os dados não mostram: por onde o vírus entrou e por que se espalhou mais em uns lugares. A literatura associa
+  o surto de Manaus, em 2018, ao surto da Venezuela e à queda recente da cobertura (Elidio et al., 2019). Mobilidade,
+  densidade e fronteiras não foram analisadas aqui.
 :::
 
-## Síntese: insights das visualizações
+## O que as visualizações mostraram
 
-- **Difusão em ondas regionais** *(pequenos múltiplos, animação e linha do tempo)*: os ~40 mil casos (2018–2022) avançaram em sequência — Norte (2018), SP/PR (2019), PA/RJ (2020) e AP (2021–2022).
-- **Desigualdade estrutural** *(coordenadas paralelas)*: UFs de menor renda tiveram menor cobertura em 2020–2022 e maior **abandono D1 → D2** (> 35% em PA, AP, AM e PE vs. 15%–19% em SC, PR e SP).
-- **Bolsões silenciosos em 2025–2026** *(glifos, ícones e focos locais)*: 88 casos concentrados em SP, TO e MT — **55% não vacinados**, **45% não autóctones**, foco em **< 5 anos** (48%) e **15–39 anos** (34%), mesmo com D1 municipal > 100% (TO).
-- **Vacinação reativa em 2026** *(mapa + ranking de doses)*: 13 UFs caíram > 10% (jan–set 2026 × 2025), enquanto SP subiu **+212%** em resposta de bloqueio.
+- **Sequência dos picos** *(pequenos múltiplos e linha do tempo)*: RR em mar/2018, AM em jul/2018, SP em ago/2019,
+  PR em nov/2019, RJ em fev/2020, PA em mar/2020 e AP em jan/2021. SP teve 19.015 dos 39.954 casos de 2018-2022.
+- **Alcance do surto** *(linha do tempo com bolhas)*: 24 UFs tiveram casos em 2019 e 23 em 2020; de 2007 a 2017 o
+  máximo foi 10.
+- **2025 e 2026** *(focos)*: 88 casos até setembro de 2026, 78% em SP, TO e MT, concentrados em poucos municípios.
+- **Doses em 2026** *(mapa e ranking)*: SP aplicou 212% mais doses por mil habitantes que em 2025 (jan-set), com a campanha de agosto; 13 UFs
+  tiveram queda de mais de 10%.
 
 ::: notes
-- Cada técnica revelou padrões complementares: pequenos múltiplos + linha do tempo mostraram a sequência das ondas (RR mar/2018, AM jul/2018, SP ago/2019 com 19.015 casos no período, PA mar/2020, AP jan/2021); coordenadas paralelas evidenciaram a relação socioeconômica pós-surto (Spearman renda × abandono = -0,50; renda × cobertura 2020–2022 = +0,51).
-- Em 2025–2026 (SINAN até set/2026): 48 não vacinados, 31 vacinados e 9 ignorados; 19 hospitalizados (22%); 40 não autóctones do município; 21 em < 1 ano (ainda fora da idade da D1), 21 em 1–4 anos e 30 em 15–39 anos. Nos focos locais, Campos Lindos/TO (26 casos) apresentou D1 nominal > 100% em 2025–2026, mostrando que médias municipais altas podem esconder bolsões de suscetíveis.
+- Picos pela data de notificação; o mapa mostra a ordem dos picos, não o caminho do vírus (SP já tinha casos em
+  abr/2018).
+- 2025-2026: 48 não vacinados, 31 vacinados e 9 sem informação; 19 hospitalizados. Em Campos Lindos (TO), 25 dos 26
+  casos foram classificados como não autóctones do município.
+- Campanha de SP: recomendação do Ministério da Saúde para vacinar de 6 meses a 59 anos em São Paulo, Guarulhos e
+  São Bernardo do Campo, de 3/8 a 1/9/2026. Parte das quedas de 2026 vem de UFs que tinham subido muito em 2025.
 :::
 
-## Limitações: dados fragmentados
+## Limitações da análise
 
-- **Cobertura costurada em três fontes**: **CPNI** (até 2016), **TabNet** (2017–2022, após descontinuação do FTP em mai/2019) e **RNDS/nominal + SINASC** (desde 2023) criam quebras de série (2017 e 2022 → 2023).
-- **Sem histórico longitudinal antes de 2020**: doses anteriores não constam na base nominal; persiste divergência em investigação na D1 de 2024–2025 (7–10 p.p. abaixo do MS, enquanto D2 coincide).
-- **SINAN preliminar e defasado**: o FTP soma 47 casos em 2026 (até set/2026) contra 75 do MS até dez/2026 (ainda sem o surto ativo do AM), além de campos incompletos (ex.: migrantes sem UF de residência).
-- **Denominadores municipais e escopo descritivo**: cálculo por *local de aplicação* sobre o SINASC gera coberturas > 100% e ruído em municípios pequenos; a análise é exploratória (não causal).
+- **Análise descritiva e ecológica**: identifica coincidências no tempo e no espaço entre estados e municípios, sem
+  estabelecer causas ou risco individual
+- **Cobertura restrita a crianças de 1 ano**: a maioria dos casos do surto ocorreu em jovens e adultos
+- **Ausência de dados de mobilidade e de origem da infecção**: a UF provável de infecção está vazia em 99% dos casos
+  de 2025-2026, e o país provável de infecção não foi incorporado à base
+- **Combinação de fontes e 2026 parcial**: ver as limitações dos dados
 
 ::: notes
-- A fragmentação das bases oficiais foi o principal obstáculo técnico da pipeline medalhão (35 GB brutos → 19 MB gold): três sistemas distintos para reconstruir a série de cobertura, sem chave única longitudinal anterior a 2020.
-- Detalhes em `data/referencia/investigacao_divergencias.md`: em 2017 o TabNet marca 86,2% vs. 90,9% no CPNI do FTP; em 2024–2025 a D1 nominal da gold fica em 85,3% e 86,0% contra 95,7% e 92,9% em notas do MS (D2 bate: 81,6% e 79,9% vs. 80,3% e 78,3%). No SINAN, a regra "UF de residência, senão notificação" corrigiu RR 2018 (90 migrantes), mas diferenças pontuais de reclassificação (ex.: PR 2020) permanecem.
+- Cobertura de crianças de 1 ano: o indicador oficial conta as doses aplicadas na idade do calendário (1ª dose aos
+  12 meses) e divide pelos nascidos vivos. Ele mede se cada nova geração está sendo vacinada, não quantas pessoas
+  estão protegidas hoje. No surto de 2018-2022, 57% dos casos tinham de 15 a 39 anos, gente que a cobertura de 1 ano
+  de 2015-2017 não alcança. Por isso a ordem no tempo (a queda veio antes do surto) não basta para explicar quem
+  adoeceu: os jovens e adultos suscetíveis vêm de lacunas mais antigas, que este indicador não mostra.
+- A cobertura de 2017 a 2023 acompanha a estimativa da OMS/UNICEF ano a ano; a 1ª dose de 2024-2025 da base nominal
+  parece subestimada, mas esses anos não entram nas duas perguntas.
+- A pipeline medalhão (35 GB brutos → 19 MB na gold) junta três sistemas para reconstruir a cobertura, sem chave
+  única por pessoa antes de 2020.
+- No SINAN, a regra "UF de residência, senão de notificação" corrigiu RR em 2018 (90 casos sem UF de residência);
+  diferenças pontuais de reclassificação, como PR em 2020, permanecem.
 :::
 
 ## Trabalhos futuros
 
-- **Reconciliar e atualizar as bases**: investigar a D1 nominal de 2024–2025, reexecutar o SINAN com o fechamento de 2026 (incluindo o AM) e incluir o país provável de infecção para separar importações externas.
-- **Modelar acúmulo de suscetíveis por coorte**: cruzar coberturas multianuais por coorte de nascimento com **mobilidade, fronteiras e densidade**, avaliando defasagens (*lags*) e risco de difusão.
-- **Analisar a escala intramunicipal**: explorar microdados da RNDS por estabelecimento, faixa etária e completude D1 → D2 para localizar **bolsões ocultos** em municípios com média ≥ 95%.
-- **Vigilância visual contínua**: acoplar a pipeline medalhão (Azure) a um painel periódico com alertas automáticos de queda mensal de doses, apoiando ações preventivas além do bloqueio reativo.
-
-::: notes
-- Os quatro encaminhamentos respondem diretamente às lacunas identificadas: (1) mitigar a fragmentação e atualizar 2026; (2) avançar da análise exploratória anual para modelagem espaço-temporal de suscetíveis e conectividade; (3) usar a granularidade nominal para detectar bolsões como os de 2025–2026; (4) operacionalizar o monitoramento contínuo sobre a arquitetura medalhão.
-:::
+- **Atualizar 2026**: incorporar o SINAN consolidado do ano, que inclui o surto do Amazonas, e o país provável de
+  infecção, para distinguir casos importados
+- **Validar a 1ª dose da base nominal de 2024-2025** com os números oficiais
+- **Analisar coortes de nascimento**: acumular as coberturas de vários anos para estimar onde se concentram
+  suscetíveis
 
 ## Referências
 
 ::: {.referencias}
-BRASIL. Ministério da Saúde. **Calendário de Vacinação**. Brasília, DF: Ministério da Saúde, [s.d.].
-Disponível em: <https://www.gov.br/saude/pt-br/vacinacao/calendario>. Acesso em: 10 dez. 2026.
-
 BRASIL. Ministério da Saúde. Brasil mantém eliminação do sarampo após avanço da doença em países das
 Américas. Brasília, DF, 17 nov. 2026. Disponível em: <https://www.gov.br/saude/pt-br/assuntos/noticias/2026/novembro/brasil-mantem-eliminacao-do-sarampo-apos-avanco-da-doenca-em-paises-das-americas>. Acesso em: 10 dez. 2026.
 
-BRASIL. Ministério da Saúde. **Guia de Vigilância em Saúde**: sarampo. 6. ed. rev. Brasília, DF:
-Ministério da Saúde, 2022. Disponível em: <https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/sarampo/guia-de-vigilancia-em-saude-_-sarampo.pdf/view>. Acesso em: 10 dez. 2026.
+BRASIL. Ministério da Saúde. **Calendário de Vacinação**. Brasília, DF: Ministério da Saúde, [2026].
+Disponível em: <https://www.gov.br/saude/pt-br/vacinacao/calendario>. Acesso em: 10 dez. 2026.
+
+BRASIL. Ministério da Saúde. Secretaria de Vigilância em Saúde e Ambiente. **Guia de vigilância em saúde**:
+volume 1. 6. ed. rev. Brasília, DF: Ministério da Saúde, 2024. Disponível em: <https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/sarampo/guia-de-vigilancia-em-saude-_-sarampo.pdf/view>. Acesso em: 13 dez. 2026.
+
+BRASIL. Ministério da Saúde. Ministério da Saúde amplia recomendação de vacinação contra o sarampo em três
+municípios de São Paulo. Brasília, DF, 28 jul. 2026. Disponível em: <https://www.gov.br/saude/pt-br/assuntos/noticias-ms/2026/julho/ministerio-da-saude-amplia-recomendacao-de-vacinacao-contra-o-sarampo-em-tres-municipios-de-sao-paulo>. Acesso em: 13 dez. 2026.
 
 BRASIL. Ministério da Saúde. **Sarampo**. Brasília, DF: Ministério da Saúde, [2025]. Disponível em:
 <https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/sarampo>. Acesso em: 10 dez. 2026.
 
-BRASIL. Ministério da Saúde. **Situação Epidemiológica do Sarampo**. Brasília, DF: Ministério da Saúde,
-2026. Disponível em: <https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/sarampo/situacao-epidemiologica>. Acesso em: 10 dez. 2026.
+BRASIL. Ministério da Saúde. **Situação epidemiológica**: sarampo. Brasília, DF: Ministério da Saúde, 2026.
+Disponível em: <https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/sarampo/situacao-epidemiologica>. Acesso em: 10 dez. 2026.
+
+BRASIL. Ministério da Saúde. DATASUS. **TabNet**: imunizações, cobertura e doses aplicadas (SI-PNI). Brasília, DF,
+[2023]. Disponível em: <http://tabnet.datasus.gov.br/cgi/dhdat.exe?bd_pni/cpnibr.def>. Acesso em: 30 nov. 2026.
+
+BRASIL. Ministério da Saúde. DATASUS. **Transferência de arquivos**: SINAN (sarampo e rubéola), SI-PNI e SINASC.
+Brasília, DF, [2026]. Disponível em: <https://datasus.saude.gov.br/transferencia-de-arquivos/>. Acesso em: 1 dez. 2026.
+
+DOMINGUES, C. M. A. S. **Aspectos de la vacunación en adultos y niños mayores**: desafíos y oportunidades.
+[S. l.]: OPAS, 2013. Apresentação. Disponível em: <https://paho.org/sites/default/files/PCV-CarlaDomingues2-BRA2013.pdf>. Acesso em: 13 dez. 2026.
 
 DOMINGUES, C. M. A. S. et al. 46 anos do Programa Nacional de Imunizações: uma história repleta de
 conquistas e desafios a serem superados. **Cadernos de Saúde Pública**, v. 36, supl. 2, e00222919, 2020.
 DOI: <https://doi.org/10.1590/0102-311X00222919>.
+:::
+
+## Referências (cont.)
+
+::: {.referencias}
+ELIDIO, G. A. et al. Measles outbreak: preliminary report on a case series of the first 8,070 suspected cases,
+Manaus, Amazonas state, Brazil, February to November 2018. **Eurosurveillance**, v. 24, n. 2, 1800663, 2019.
+DOI: <https://doi.org/10.2807/1560-7917.ES.2019.24.2.1800663>.
 
 GODIN, A. et al. Municipality-level measles, mumps, and rubella (MMR) vaccine coverage and deprivation
 in Brazil: a nationwide ecological study, 2006 to 2020. **PLOS Global Public Health**, v. 3, n. 8,
@@ -78,11 +130,6 @@ GUERRA, F. M. et al. The basic reproduction number (R0) of measles: a systematic
 **The Lancet Infectious Diseases**, v. 17, n. 12, p. e420-e428, 2017.
 DOI: <https://doi.org/10.1016/S1473-3099(17)30307-9>.
 
-:::
-
-## Referências (cont.)
-
-::: {.referencias}
 MOURA, L. L.; NETO, M.; SOUZA-SANTOS, R. Tendência temporal da taxa de abandono e da cobertura da
 vacina tríplice viral no Brasil, 2014-2021. **Epidemiologia e Serviços de Saúde**, v. 32, n. 3, e2023117,
 2023. DOI: <https://doi.org/10.1590/S2237-96222023000300004.pt>.
@@ -91,22 +138,29 @@ MOURA, L. L.; NETO, M.; SOUZA-SANTOS, R. Heterogeneidade espaço-temporal dos in
 da vacina tríplice viral em crianças no Brasil. **Revista Panamericana de Salud Pública**, v. 48, e34,
 2024. DOI: <https://doi.org/10.26633/RPSP.2024.34>.
 
-ORGANIZAÇÃO MUNDIAL DA SAÚDE. **ICD-10 Version:2019**: International Statistical Classification of
-Diseases and Related Health Problems 10th Revision. Genebra: OMS, 2019. Disponível em:
-<https://icd.who.int/browse10/2019/en#/B00-B09>. Acesso em: 10 dez. 2026.
-
-ORGANIZAÇÃO MUNDIAL DA SAÚDE. **Guia de Referência da CID-11**. Versão 2024-01. Genebra: OMS, 2024.
-Disponível em: <https://icdcdn.who.int/static/releasefiles/2024-01/ICD-11-Reference-Guide-2024-01-pt.pdf>.
-Acesso em: 10 dez. 2026.
-
 ORGANIZAÇÃO PAN-AMERICANA DA SAÚDE. OPAS verifica que o Brasil é mais uma vez um país livre do
 sarampo. **OPAS**, Brasília, 12 nov. 2024. Disponível em:
 <https://www.paho.org/pt/noticias/12-11-2024-opas-verifica-que-brasil-e-mais-uma-vez-um-pais-livre-do-sarampo>.
 Acesso em: 10 dez. 2026.
 
+SÃO PAULO (Município). Prefeitura. Capital aplica mais de 2,1 milhões de doses contra o sarampo durante
+Campanha de Multivacinação. São Paulo, 2 set. 2026. Disponível em: <https://prefeitura.sp.gov.br/web/mooca/w/capital-aplica-mais-de-2-1-milh%C3%B5es-de-doses-contra-o-sarampo-durante-campanha-de-multivacina%C3%A7%C3%A3o>. Acesso em: 13 dez. 2026.
+
 SATO, A. P. S. et al. Vacinação do sarampo no Brasil: onde estivemos e para onde vamos?
 **Ciência & Saúde Coletiva**, v. 28, n. 2, p. 351-362, 2023. DOI: <https://doi.org/10.1590/1413-81232023282.19172022>.
 
+WORLD HEALTH ORGANIZATION. **ICD-10 Version:2019**: International Statistical Classification of Diseases and
+Related Health Problems 10th Revision. Geneva: WHO, 2019. Disponível em: <https://icd.who.int/browse10/2019/en#/B00-B09>.
+Acesso em: 10 dez. 2026.
+
+WORLD HEALTH ORGANIZATION. **Guia de Referência da CID-11**. Versão 2024-01. Genebra: OMS, 2024.
+Disponível em: <https://icdcdn.who.int/static/releasefiles/2024-01/ICD-11-Reference-Guide-2024-01-pt.pdf>.
+Acesso em: 10 dez. 2026.
+
+WORLD HEALTH ORGANIZATION; UNICEF. **WHO/UNICEF estimates of national immunization coverage (WUENIC)**:
+measles-containing vaccine, first dose (MCV1), Brazil. Geneva: WHO, 2026. Disponível em:
+<https://www.who.int/data/gho/data/indicators/indicator-details/GHO/measles-containing-vaccine-first-dose-(mcv1)-immunization-coverage-among-1-year-olds-(-)>.
+Acesso em: 13 dez. 2026.
 :::
 
 ## Obrigado! {.center .encerramento}
@@ -116,9 +170,9 @@ Perguntas?
 :::
 
 ::: {.contatos}
-**Breno Ortiz Nalin** · (17) 98827-5705  
-**Lucas Gaspar Stumpf** · (11) 98499-7196  
-**Ígor José Rodrigues** · (18) 99141-7288
+**Breno Ortiz Nalin** · breno.nalin@unesp.br  
+**Ígor José Rodrigues** · igor.jose@unesp.br  
+**Lucas Gaspar Stumpf** · lg.stumpf@unesp.br
 :::
 
 ::: {.repo}

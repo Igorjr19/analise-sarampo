@@ -5,27 +5,27 @@
 ::: {.tabela-compacta}
 | Técnica | Onde aparece | Para quê |
 |---|---|---|
-| Mapa coroplético | ondas 1997-2026, incidência mensal, variação das doses | onde e quanto |
-| Pequenos múltiplos | ondas, incidência mensal, focos de 2025-2026 | comparar períodos e UFs |
-| Animação com barra de recorte | incidência mensal, municípios ano a ano | seguir o tempo |
-| Cartograma hexagonal | cobertura e incidência por estado | UFs com o mesmo peso |
-| Mapa de calor | cobertura D1 por UF e mês | ver quedas e retomadas |
-| Séries temporais | cobertura e casos no Brasil | tendência nacional |
-| Linha do tempo com bolhas | incidência na cobertura, duração do surto | início, pico e volume |
-| Coroplético bivariado | cobertura e incidência nos municípios | duas variáveis num mapa |
-| Coordenadas paralelas | perfil das UFs | relacionar indicadores |
-| Glifos | casos de 2025-2026 nos municípios | atributos de cada caso |
-| Gráfico de ícones | casos por raça/cor e idade | quem adoeceu |
+| Séries temporais (linhas e barras) | cobertura e casos no Brasil; focos de 2025-2026 | tendência e evolução semanal |
+| Linha do tempo com bolhas | Brasil ano a ano; surto em cada estado | início, pico, volume e alcance |
+| Ranking em barras | variação das doses | comparar os estados |
+| Mapa de calor UF × mês | cobertura da 1ª dose | identificar quedas e recuperações nas 27 UFs |
+| Mapa coroplético | incidência por ano e por mês, variação das doses | distribuição espacial da incidência |
+| Pequenos múltiplos | incidência por ano e por mês | comparar períodos lado a lado |
+| Coroplético bivariado | cobertura e incidência nos municípios | relacionar duas variáveis no espaço |
 
-: {tbl-colwidths="[26,46,28]"}
+: {tbl-colwidths="[28,44,28]"}
+:::
+
+::: {.fonte}
+Interação: barras de tempo e menus filtram o recorte; passar o mouse mostra os valores (detalhe sob demanda).
 :::
 
 ::: notes
-Categorias usadas nas notas dos resultados: projeção geométrica (coordenadas paralelas), iconográfica
-(glifos, gráfico de ícones) e multivariada (coroplético bivariado). Quase todos os gráficos são interativos:
-passar o mouse mostra os valores, e menus ou barras trocam o recorte (detalhe sob demanda).
-A variação das doses combina o mapa com um ranking em barras; os focos de 2025-2026 juntam casos por semana e
-cobertura local, um painel por UF.
+O mapa de calor é uma técnica orientada a pixel, vista na disciplina: cada célula é um par UF × mês e a cor é o valor.
+Nas interações: barras de recorte e menus são filtros interativos; o hover é o detalhe sob demanda do mantra de
+Shneiderman (visão geral primeiro, zoom e filtro, detalhes sob demanda).
+Escolhemos pequenos múltiplos em vez de só animação porque comparar mapas lado a lado não depende da memória
+(a animação sofre com a cegueira à mudança, vista na aula de percepção).
 :::
 
 ## Ferramentas
@@ -41,6 +41,6 @@ cobertura local, um painel por UF.
 : {tbl-colwidths="[32,68]"}
 
 ::: notes
-Versões exatas em requirements-lock.txt. Fontes de dados: FTP do DATASUS (SINAN, SI-PNI, SINASC), TabNet,
-IBGE (malhas, população, PNAD Contínua) e TSE.
+Versões exatas em requirements-lock.txt. Fontes de dados: FTP do DATASUS (SINAN, SI-PNI, SINASC), TabNet e
+IBGE (malhas e população).
 :::

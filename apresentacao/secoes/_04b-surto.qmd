@@ -20,17 +20,19 @@ mapa_uf.mostrar()
 ```
 
 ::: {.fonte}
-Incidência mensal por UF (casos por 100 mil habitantes, mês de notificação), 2007-2026.
-Fonte: SINAN (base preliminar) e população DATASUS.
+Incidência mensal por UF (casos por 100 mil hab., mês de notificação), 2007 a set/2026. Abre em 2018-2020, os anos
+com 98% dos casos do surto de 2018-2022. Fonte: SINAN (base preliminar) e população IBGE/DATASUS.
 :::
 
 ::: notes
-Abre nos pequenos múltiplos do recorte jan/2018 a dez/2020; "Animação" volta ao mapa animado. Interação: na barra, as duas marcas verticais definem o início e o fim do recorte e o círculo é o mês
-exibido; o botão ▶ anima só dentro do recorte. "Pequenos múltiplos" mostra um mapa por mês do recorte
-(até 48 meses). Passar o mouse mostra casos e incidência.
-Sequência sugerida (picos de incidência pelo mês de notificação): mar/2018 (Roraima), jul/2018 (Amazonas),
-ago/2019 (São Paulo), mar/2020 (Pará) e jan/2021 (Amapá, fora do recorte inicial: estender o fim da barra).
-Depois, pequenos múltiplos de 2018 e de 2019.
+Abre nos pequenos múltiplos de jan/2018 a dez/2020; o botão "Animação" troca para o mapa animado. Na barra, as duas
+marcas verticais definem o início e o fim do recorte e o círculo é o mês exibido; o botão ▶ anima só dentro do recorte.
+"Pequenos múltiplos" mostra um mapa por mês do recorte (até 48 meses). Passar o mouse mostra casos e incidência.
+Para a fala, os picos mensais pela data de notificação: RR em mar/2018, AM em jul/2018, SP em ago/2019, PR em
+nov/2019, RJ em fev/2020, PA em mar/2020 e AP em jan/2021 (para ver o AP, estender o fim da barra).
+O mapa mostra a ordem dos picos, não o caminho do vírus: SP já tinha casos em abr/2018, e PA e RJ, em jun/2018.
+A entrada pelo Norte é descrita na literatura: o surto de Manaus em 2018 foi associado ao surto da Venezuela e à
+queda recente da cobertura (Elidio et al., 2019).
 :::
 
 ## Duração e tamanho do surto em cada estado {.interativo}
@@ -49,5 +51,9 @@ Uma linha por UF, do primeiro ao último mês (de notificação) com casos; áre
 
 ::: notes
 Recriado a partir de notebooks/12-sarampo-e-vacinacao-no-brasil-2007-2026.ipynb, seção 6 "Como o surto se espalhou no tempo" (lá um mapa de calor por semana).
-Ordem: de cima para baixo, a UF que primeiro chegou a 5 casos acumulados no período; as que nunca chegaram a 5 ficam no fim, pela data do primeiro caso. Complementa o mapa: aqui em casos absolutos, mostrando duração, sequência e volume.
+Ordem: de cima para baixo, a UF que primeiro chegou a 5 casos acumulados no período; as que nunca chegaram a 5 ficam no fim, pela data do primeiro caso.
+Por que 5 e não 1: um caso isolado, muitas vezes importado e sem transmissão depois, já poria a UF no alto da lista.
+Com 1 caso, o AM passa à frente de RR e UFs com 2 casos no período inteiro (MT) aparecem no meio. O limiar de 5 é uma
+escolha nossa, não um critério oficial, mas o resultado não depende dele: com qualquer valor de 3 a 20, as seis
+primeiras UFs são as mesmas (RR, AM, RS, PA, RJ e SP), com RR e AM sempre no topo. Só com 1 caso a ordem muda. Complementa o mapa: aqui em casos absolutos, mostrando duração, sequência e volume.
 :::
