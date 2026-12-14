@@ -30,7 +30,7 @@ e 1 "Brasil, por ano".
 O que olhar: a 1ª dose fica acima de 95% até 2016 e cai para 86,2% em 2017, um ano antes da volta do vírus. O
 número de UFs na meta já vinha caindo: 25 em 2014, 14 em 2015 e em 2016, 4 em 2017. A 2ª dose cai antes e mais:
 92,9% em 2014, 72,9% em 2017 e 53,2% em 2021.
-Um contraexemplo: em 2013-2015 houve surto em PE e CE (835 casos em 2014) com cobertura nacional acima da meta. Cobertura alta na média não impede surtos localizados.
+Um contraexemplo: em 2013-2015 houve surto em PE e CE (823 casos nas duas UFs em 2014, de 835 no país) com cobertura nacional acima da meta. Cobertura alta na média não impede surtos localizados.
 Os casos estão em escala logarítmica porque vão de 1 a 21.741; cada ponto tem o valor no hover.
 A cobertura muda de fonte em 2017 e em 2023 (ver limitações); a série acompanha a estimativa da OMS/UNICEF nesses anos.
 :::

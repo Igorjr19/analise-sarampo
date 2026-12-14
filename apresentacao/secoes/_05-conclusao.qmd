@@ -14,7 +14,7 @@
 - Estados: a cobertura anterior ao surto não ordenou a incidência. Com coberturas baixas semelhantes, o PA
   registrou mais de 5 mil casos e o AC, nenhum.
 - Municípios: os abaixo da meta reuniam 58% da população e 80% dos casos de 2019, mas a maioria não registrou casos.
-- 2025: o maior foco ocorreu no TO, UF de maior cobertura no ano; os focos recentes acompanharam a introdução do vírus.
+- 2025: o maior foco ocorreu no TO, a segunda UF em cobertura no ano, ainda abaixo da meta; os focos recentes acompanharam a introdução do vírus.
 
 ::: notes
 - Pergunta 1: série nacional e linha do tempo com bolhas mostram a ordem; entre 2020 e 2022 nenhuma UF atingiu a meta; o mapa de calor também mostra a cobertura
@@ -36,7 +36,7 @@
   PR em nov/2019, RJ em fev/2020, PA em mar/2020 e AP em jan/2021. SP teve 19.015 dos 39.954 casos de 2018-2022.
 - **Alcance do surto** *(linha do tempo com bolhas)*: 24 UFs tiveram casos em 2019 e 23 em 2020; de 2007 a 2017 o
   máximo foi 10.
-- **2025 e 2026** *(focos)*: 88 casos até setembro de 2026, 78% em SP, TO e MT, concentrados em poucos municípios.
+- **2025 e 2026** *(focos)*: 88 casos no período, 41 em 2025 e 47 em 2026 (até setembro), 78% em SP, TO e MT, concentrados em poucos municípios.
 - **Doses em 2026** *(mapa e ranking)*: SP aplicou 212% mais doses por mil habitantes que em 2025 (jan-set), com a campanha de agosto; 13 UFs
   tiveram queda de mais de 10%.
 

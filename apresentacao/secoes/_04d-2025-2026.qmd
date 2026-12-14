@@ -55,8 +55,8 @@ cobertura D1 da UF e dos municípios com casos, 2023-2026 (SI-PNI nominal + SINA
 :::
 
 ::: notes
-Ligação com a pergunta 2: o maior foco de 2025 foi no TO, que naquele ano tinha a maior cobertura D1 entre as
-27 UFs (92,4%); SP ficou no meio (86,0%) e MT um pouco acima (87,8%). Os focos recentes não seguiram a cobertura
+Ligação com a pergunta 2: o maior foco de 2025 foi no TO, que naquele ano tinha a segunda maior cobertura D1 entre as
+27 UFs (92,4%, logo atrás do ES, com 92,5%); SP ficou no meio (86,0%) e MT um pouco acima (87,8%). Os focos recentes não seguiram a cobertura
 da UF; seguiram a chegada do vírus (25 dos 26 casos de Campos Lindos não eram autóctones do município, e a cadeia de
 SP foi ligada à importação).
 Novo; substitui a seção 10 do notebook 12 (capital paulista). Os municípios com casos são somados (doses e
