@@ -66,7 +66,7 @@
   adoeceu: os jovens e adultos suscetíveis vêm de lacunas mais antigas, que este indicador não mostra.
 - A cobertura de 2017 a 2023 acompanha a estimativa da OMS/UNICEF ano a ano; a 1ª dose de 2024-2025 da base nominal
   parece subestimada, mas esses anos não entram nas duas perguntas.
-- A pipeline medalhão (35 GB brutos → 19 MB na gold) junta três sistemas para reconstruir a cobertura, sem chave
+- A pipeline medalhão (35 GB brutos → 165 MB na gold) junta três sistemas para reconstruir a cobertura, sem chave
   única por pessoa antes de 2020.
 - No SINAN, a regra "UF de residência, senão de notificação" corrigiu RR em 2018 (90 casos sem UF de residência);
   diferenças pontuais de reclassificação, como PR em 2020, permanecem.

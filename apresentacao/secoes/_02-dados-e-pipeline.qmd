@@ -69,24 +69,24 @@ dados padronizados
 
 pronto para análise
 
-- 53 tabelas agregadas
+- 25 tabelas agregadas e malhas do IBGE
 - cobertura × casos × população
 
-[19 MB]{.tamanho}
+[165 MB]{.tamanho}
 :::::
 ::::::
 
 ::: {.apoio}
-Dados armazenados no **Azure Blob Storage** · casos conferidos com a tabela do MS e cobertura com o TabNet
+Gold publicada no **Kaggle** · casos conferidos com a tabela do MS e cobertura com o TabNet
 :::
 
 ::: {.fonte}
-Tamanhos na execução com data de corte em 01/12/2026. Todos os gráficos desta apresentação leem a gold.
+Tamanhos na execução com data de corte em 01/12/2026 (gold em Parquet e CSV, como no Kaggle). Todos os gráficos desta apresentação leem a gold.
 :::
 
 ::: notes
 A ideia central: a bronze guarda o dado bruto (dá para refazer tudo sem voltar ao DATASUS), a silver limpa e
-a gold agrega. De 35 GB chegamos a 19 MB.
+a gold agrega. De 35 GB chegamos a 165 MB.
 Detalhes, se perguntarem: 22 passos numerados em pipeline/; o .dbc do DATASUS é descomprimido por código
 próprio (a biblioteca usual não instala no Windows); a base nominal (61 milhões de doses) é processada em
 partes com DuckDB; 26 testes automáticos cobrem as regras críticas.
